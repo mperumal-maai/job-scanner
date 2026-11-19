@@ -1,0 +1,11 @@
+Company,Careers page URL,Hiring system,Include,Notes,Feed check
+Acme Corp,https://job-boards.greenhouse.io/acme,Greenhouse,Yes,,Verified
+Beta Inc,https://jobs.lever.co/beta,Lever,Yes,,Verified
+Gamma,https://jobs.ashbyhq.com/gamma,Ashby,Yes,,Verified
+AECOM,https://jobs.smartrecruiters.com/AECOM2,SmartRecruiters,Yes,,Verified
+Visa,https://visa.wd5.myworkdayjobs.com/Visa,Workday,Yes,,Verified
+JPMorgan Chase,https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001,Oracle Recruiting Cloud,Yes,,Verified
+Confluent,https://jobs.ashbyhq.com/confluent,Ashby,No,Redirects to IBM,Site found
+Broken Co,https://job-boards.greenhouse.io/brokenco,Greenhouse,Yes,,Verified
+Delta Air Lines,https://delta.avature.net,Avature (blocked),Yes,,Site found
+Stuut,,To find,Yes,,Not checked

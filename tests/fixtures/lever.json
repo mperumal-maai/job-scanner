@@ -1,0 +1,55 @@
+[
+ {
+  "id": "lv-1",
+  "text": "Implementation Manager",
+  "categories": {
+   "location": "Remote - US",
+   "allLocations": [
+    "Remote - US"
+   ],
+   "team": "Customer"
+  },
+  "workplaceType": "remote",
+  "country": "US",
+  "hostedUrl": "https://jobs.lever.co/beta/lv-1",
+  "createdAt": 1763300000000,
+  "descriptionPlain": "Own ERP implementations for enterprise customers.",
+  "lists": [
+   {
+    "text": "What you'll do",
+    "content": "<li>Lead NetSuite rollouts</li><li>Run UAT</li>"
+   }
+  ],
+  "additionalPlain": "",
+  "salaryRange": {
+   "currency": "USD",
+   "interval": "per-year-salary",
+   "min": 185000,
+   "max": 215000
+  }
+ },
+ {
+  "id": "lv-2",
+  "text": "Program Manager",
+  "categories": {
+   "location": "Toronto, ON"
+  },
+  "workplaceType": "remote",
+  "country": "CA",
+  "hostedUrl": "https://jobs.lever.co/beta/lv-2",
+  "createdAt": 1763300000000,
+  "descriptionPlain": "Canada only."
+ },
+ {
+  "id": "lv-3",
+  "text": "Account Executive",
+  "categories": {
+   "location": "New York, NY"
+  },
+  "workplaceType": "hybrid",
+  "country": "US",
+  "hostedUrl": "https://jobs.lever.co/beta/lv-3",
+  "createdAt": 1763300000000,
+  "descriptionPlain": "Sales."
+ }
+]

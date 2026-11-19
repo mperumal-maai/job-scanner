@@ -1,0 +1,33 @@
+{
+ "offset": 0,
+ "limit": 100,
+ "totalFound": 2,
+ "content": [
+  {
+   "id": "744000001",
+   "name": "Project Manager - Digital Delivery",
+   "releasedDate": "2026-11-12T10:00:00.000Z",
+   "location": {
+    "city": "New York",
+    "region": "NY",
+    "country": "us",
+    "remote": false,
+    "hybrid": true,
+    "fullLocation": "New York, NY, United States"
+   },
+   "ref": "https://api.smartrecruiters.com/v1/companies/AECOM2/postings/744000001"
+  },
+  {
+   "id": "744000002",
+   "name": "Construction Project Manager",
+   "releasedDate": "2026-11-12T10:00:00.000Z",
+   "location": {
+    "city": "Newark",
+    "region": "NJ",
+    "country": "us",
+    "remote": false
+   },
+   "ref": "https://api.smartrecruiters.com/v1/companies/AECOM2/postings/744000002"
+  }
+ ]
+}

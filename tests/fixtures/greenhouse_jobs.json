@@ -1,0 +1,49 @@
+{
+ "jobs": [
+  {
+   "id": 7001,
+   "title": "Senior Program Manager, Finance Systems",
+   "location": {
+    "name": "New York, NY"
+   },
+   "absolute_url": "https://job-boards.greenhouse.io/acme/jobs/7001",
+   "first_published": "2026-11-10T12:00:00-05:00",
+   "updated_at": "2026-11-15T09:00:00-05:00",
+   "offices": [
+    {
+     "name": "New York"
+    }
+   ]
+  },
+  {
+   "id": 7002,
+   "title": "Software Engineer, Payments",
+   "location": {
+    "name": "New York, NY"
+   },
+   "absolute_url": "https://job-boards.greenhouse.io/acme/jobs/7002",
+   "updated_at": "2026-11-15T09:00:00-05:00"
+  },
+  {
+   "id": 7003,
+   "title": "Technical Program Manager",
+   "location": {
+    "name": "London, UK"
+   },
+   "absolute_url": "https://job-boards.greenhouse.io/acme/jobs/7003",
+   "updated_at": "2026-11-15T09:00:00-05:00"
+  },
+  {
+   "id": 7004,
+   "title": "Program Manager, Field Operations",
+   "location": {
+    "name": "Remote - US"
+   },
+   "absolute_url": "https://job-boards.greenhouse.io/acme/jobs/7004",
+   "updated_at": "2026-11-15T09:00:00-05:00"
+  }
+ ],
+ "meta": {
+  "total": 4
+ }
+}

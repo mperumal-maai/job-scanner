@@ -1,0 +1,24 @@
+{
+ "items": [
+  {
+   "TotalJobsCount": 1,
+   "requisitionList": [
+    {
+     "Id": "210555",
+     "Title": "Vice President, Technical Program Manager - Finance Technology",
+     "PostedDate": "2026-11-13",
+     "PrimaryLocation": "Jersey City, NJ, United States",
+     "WorkplaceType": "Hybrid",
+     "ShortDescriptionStr": "Drive finance technology programs.",
+     "secondaryLocations": [
+      {
+       "Name": "New York, NY, United States"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "count": 1,
+ "hasMore": false
+}

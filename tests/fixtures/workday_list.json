@@ -1,0 +1,20 @@
+{
+ "total": 2,
+ "jobPostings": [
+  {
+   "title": "Program Manager, ERP Transformation",
+   "externalPath": "/job/New-York-NY/Program-Manager--ERP-Transformation_R123456",
+   "locationsText": "2 Locations",
+   "postedOn": "Posted Yesterday",
+   "bulletFields": [
+    "R123456"
+   ]
+  },
+  {
+   "title": "Director, Program Management",
+   "externalPath": "/job/Austin-TX/Director--Program-Management_R123999",
+   "locationsText": "Austin, TX",
+   "postedOn": "Posted 3 Days Ago"
+  }
+ ]
+}

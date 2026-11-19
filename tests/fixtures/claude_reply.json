@@ -1,0 +1,18 @@
+{
+ "id": "msg_1",
+ "type": "message",
+ "role": "assistant",
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "type": "text",
+   "text": "{\"fit\": 9, \"why\": \"Led a $50M Dynamics 365 rollout and NetSuite automation.\", \"gaps\": \"\", \"angle\": \"Lead with the D365 program.\", \"work_mode\": \"hybrid\", \"location_ok\": true, \"pay_min\": null, \"pay_max\": null, \"travel_pct\": null, \"clearance_at_hire\": false}"
+  }
+ ],
+ "usage": {
+  "input_tokens": 400,
+  "output_tokens": 90,
+  "cache_read_input_tokens": 2500,
+  "cache_creation_input_tokens": 0
+ }
+}

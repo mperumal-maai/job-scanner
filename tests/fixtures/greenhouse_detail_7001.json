@@ -1,0 +1,13 @@
+{
+ "id": 7001,
+ "title": "Senior Program Manager, Finance Systems",
+ "content": "&lt;p&gt;Lead our &lt;strong&gt;NetSuite&lt;/strong&gt; and billing implementation.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Run UAT&lt;/li&gt;&lt;li&gt;Manage vendors&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Hybrid, 3 days in our NYC office.&lt;/p&gt;",
+ "pay_input_ranges": [
+  {
+   "min_cents": 19000000,
+   "max_cents": 23000000,
+   "currency_type": "USD",
+   "title": "New York"
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "apiVersion": "1",
+ "jobs": [
+  {
+   "id": "ab-1",
+   "title": "Technical Program Manager, AI Automation",
+   "location": "New York City",
+   "secondaryLocations": [
+    {
+     "location": "Remote (US)"
+    }
+   ],
+   "isListed": true,
+   "isRemote": false,
+   "workplaceType": "Hybrid",
+   "address": {
+    "postalAddress": {
+     "addressCountry": "United States",
+     "addressLocality": "New York"
+    }
+   },
+   "jobUrl": "https://jobs.ashbyhq.com/gamma/ab-1",
+   "publishedAt": "2026-11-14T00:00:00Z",
+   "descriptionPlain": "Build Claude-based agents that automate finance workflows. Partner with executives.",
+   "compensation": {
+    "compensationTierSummary": "$170K \u2013 $200K",
+    "summaryComponents": [
+     {
+      "compensationType": "Salary",
+      "interval": "1 YEAR",
+      "currencyCode": "USD",
+      "minValue": 170000,
+      "maxValue": 200000
+     }
+    ]
+   }
+  },
+  {
+   "id": "ab-2",
+   "title": "Project Manager",
+   "location": "Berlin",
+   "isListed": true,
+   "isRemote": true,
+   "workplaceType": "Remote",
+   "address": {
+    "postalAddress": {
+     "addressCountry": "Germany"
+    }
+   },
+   "jobUrl": "https://jobs.ashbyhq.com/gamma/ab-2",
+   "descriptionPlain": "EU only"
+  },
+  {
+   "id": "ab-3",
+   "title": "Program Manager (unlisted)",
+   "location": "New York",
+   "isListed": false,
+   "jobUrl": "x",
+   "descriptionPlain": ""
+  }
+ ]
+}

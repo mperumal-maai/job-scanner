@@ -1,0 +1,17 @@
+{
+ "jobPostingInfo": {
+  "id": "abc",
+  "title": "Program Manager, ERP Transformation",
+  "jobDescription": "<p>Lead the Workday Financials and Dynamics 365 consolidation.</p><p>Pay range: $175,000 - $240,000</p>",
+  "location": "New York, NY",
+  "additionalLocations": [
+   "Remote - USA"
+  ],
+  "remoteType": "Hybrid",
+  "externalUrl": "https://visa.wd5.myworkdayjobs.com/Visa/job/New-York-NY/Program-Manager--ERP-Transformation_R123456",
+  "country": {
+   "descriptor": "United States of America",
+   "id": "bc33aa3152ec42d4995f4791a106ed09"
+  }
+ }
+}
