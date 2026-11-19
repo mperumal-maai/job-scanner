@@ -1,7 +1,10 @@
 """Small HTTP helper with timeouts and retries. Tests replace `session` with a fake."""
 from __future__ import annotations
 
+import re
+import threading
 import time
+from urllib.parse import urlparse
 
 import requests
 
@@ -22,20 +25,81 @@ class HttpError(Exception):
         self.body = body[:300]
 
 
+class _Lane:
+    """Requests to one group of hosts, one at a time with a gap between them. When a host answers
+    "too many requests" (HTTP 429) the gap doubles; each answer that gets through shrinks it a
+    little, back toward the starting gap."""
+
+    def __init__(self, gap: float, max_gap: float = 4.0):
+        self.base_gap = self.gap = gap
+        self.max_gap = max_gap
+        self.lock = threading.Lock()
+        self.next_at = 0.0
+
+    def wait(self) -> None:
+        with self.lock:                      # held while waiting, so requests go out one at a time
+            delay = self.next_at - time.monotonic()
+            if delay > 0:
+                time.sleep(delay)
+            self.next_at = time.monotonic() + self.gap
+
+    def slow_down(self) -> None:
+        with self.lock:
+            self.gap = min(self.gap * 2, self.max_gap)
+
+    def ok(self) -> None:
+        with self.lock:
+            self.gap = max(self.base_gap, self.gap * 0.9)
+
+
+# Workday serves every company's career site from shared servers, which turn away bursts from one
+# address. All Workday requests share one lane, about two a second at most.
+LANES: list[tuple[re.Pattern, _Lane]] = [
+    (re.compile(r"(^|\.)myworkday(jobs|site)\.com$"), _Lane(0.5)),
+]
+RATE_LIMIT_RETRIES = 5        # extra tries after a 429, waiting longer each time
+
+
+def _lane_for(url: str) -> _Lane | None:
+    host = (urlparse(url).hostname or "").lower()
+    return next((lane for rx, lane in LANES if rx.search(host)), None)
+
+
+def _retry_after(resp, attempt: int) -> float:
+    """How long to wait after a 429: the site's Retry-After when it gives one, else 5, 10, 20… s."""
+    value = str((getattr(resp, "headers", None) or {}).get("Retry-After") or "").strip()
+    if value.isdigit():
+        return min(float(value), 60.0)
+    return min(5.0 * (2 ** attempt), 60.0)
+
+
 def _request(method: str, url: str, *, params=None, json_body=None, headers=None,
              timeout: int = 25, retries: int = 2):
+    lane = _lane_for(url)
     last_exc = None
-    for attempt in range(retries + 1):
+    attempt = 0
+    while True:
+        if lane:
+            lane.wait()
         try:
             resp = session.request(method, url, params=params, json=json_body,
                                    headers=headers, timeout=timeout)
-            if resp.status_code in (429, 500, 502, 503, 504, 529) and attempt < retries:
+            if resp.status_code == 429 and attempt < max(retries, RATE_LIMIT_RETRIES):
+                if lane:
+                    lane.slow_down()
+                time.sleep(_retry_after(resp, attempt))
+                attempt += 1
+                continue
+            if resp.status_code in (500, 502, 503, 504, 529) and attempt < retries:
                 time.sleep(1.5 * (attempt + 1))
+                attempt += 1
                 continue
             if resp.status_code >= 400:
                 raise HttpError(resp.status_code, url, resp.text)
             if resp.status_code == 202 and (getattr(resp, "headers", None) or {}).get("x-amzn-waf-action"):
                 raise HttpError(202, url, "blocked by the site's bot protection (AWS WAF challenge)")
+            if lane:
+                lane.ok()
             return resp
         except HttpError:
             raise
@@ -43,8 +107,9 @@ def _request(method: str, url: str, *, params=None, json_body=None, headers=None
             last_exc = exc
             if attempt < retries:
                 time.sleep(1.5 * (attempt + 1))
+                attempt += 1
                 continue
-    raise last_exc  # type: ignore[misc]
+            raise last_exc
 
 
 def get_json(url: str, params=None, headers=None, timeout: int = 25):
