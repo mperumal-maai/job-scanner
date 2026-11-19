@@ -1,0 +1,56 @@
+name: Weekly feed discovery
+
+on:
+  schedule:
+    # Sundays 13:41 UTC (8:41 AM New York in winter).
+    - cron: "41 13 * * 0"
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Optional: only check this many companies (for a quick test)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: jobscan
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Look for job feeds
+        env:
+          LIMIT: ${{ inputs.limit }}
+          SHEET_ID: ${{ secrets.SHEET_ID }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          if [ -n "$LIMIT" ]; then python -m jobscan discover --limit "$LIMIT"; else python -m jobscan discover; fi
+
+      - name: Save results to the repo
+        if: ${{ !cancelled() }}
+        run: |
+          git config user.name "job-scanner"
+          git config user.email "job-scanner@users.noreply.github.com"
+          git add data reports
+          if git diff --cached --quiet; then
+            echo "Nothing new to save."
+          else
+            git commit -m "Feed discovery $(date -u +%F)"
+            git pull --rebase --quiet
+            git push
+          fi
