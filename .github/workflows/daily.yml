@@ -1,0 +1,73 @@
+name: Daily job scan
+
+on:
+  schedule:
+    # 11:23 UTC = 6:23 AM New York in winter, 7:23 AM in summer. GitHub may start it a few minutes late.
+    - cron: "23 11 * * *"
+  workflow_dispatch:
+    inputs:
+      command:
+        description: "What to run"
+        type: choice
+        default: run
+        options:
+          - run        # scan, score, add jobs to the dashboard
+          - dry-run    # scan and score, print results; nothing saved
+          - feeds      # check every job feed answers
+          - seed       # mark everything open today as seen, without scoring
+      company:
+        description: "Optional: only this company (exact name from the sheet)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: jobscan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Scan
+        env:
+          CMD: ${{ inputs.command || 'run' }}
+          COMPANY: ${{ inputs.company }}
+          SHEET_ID: ${{ secrets.SHEET_ID }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -n "$COMPANY" ] && [ "$CMD" != "feeds" ]; then
+            python -m jobscan "$CMD" --company "$COMPANY"
+          elif [ -n "$COMPANY" ]; then
+            python -m jobscan feeds --company "$COMPANY"
+          else
+            python -m jobscan "$CMD"
+          fi
+
+      - name: Save results to the repo
+        if: ${{ !cancelled() && (inputs.command == '' || inputs.command == 'run' || inputs.command == 'seed') }}
+        run: |
+          git config user.name "job-scanner"
+          git config user.email "job-scanner@users.noreply.github.com"
+          git add data reports
+          if git diff --cached --quiet; then
+            echo "Nothing new to save."
+          else
+            git commit -m "Job scan $(date -u +%F)"
+            git pull --rebase --quiet
+            git push
+          fi
