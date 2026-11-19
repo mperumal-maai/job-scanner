@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Search Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a status strip on top, then tabs that each hold one decision queue of job cards;
+   the referral-note helper opens in a side drawer so the queue stays in view. */
+:root {
+  --ink: #18222d;
+  --muted: #5a6776;
+  --paper: #f4f6f8;
+  --surface: #ffffff;
+  --line: #dde3ea;
+  --accent: #24516a;
+  --accent-soft: #e3eef4;
+  --network: #5b3d9a;
+  --network-soft: #efe9fa;
+  --good: #17734a;
+  --good-soft: #e2f3ea;
+  --warn: #9a5b00;
+  --warn-soft: #fbf0dc;
+  --bad: #a8261d;
+  --bad-soft: #fbe7e5;
+  --shadow: 0 1px 2px rgba(20, 35, 50, .06), 0 2px 8px rgba(20, 35, 50, .05);
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #e6ebf0; --muted: #9aa8b6; --paper: #10161c; --surface: #18212a; --line: #2a3642;
+    --accent: #7fb3cf; --accent-soft: #1b3240; --network: #b9a2ee; --network-soft: #2a2140;
+    --good: #6fcf9d; --good-soft: #163527; --warn: #f0b660; --warn-soft: #3a2b12; --bad: #f08a80; --bad-soft: #3d1c19;
+    --shadow: 0 1px 2px rgba(0,0,0,.4); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ink: #e6ebf0; --muted: #9aa8b6; --paper: #10161c; --surface: #18212a; --line: #2a3642;
+  --accent: #7fb3cf; --accent-soft: #1b3240; --network: #b9a2ee; --network-soft: #2a2140;
+  --good: #6fcf9d; --good-soft: #163527; --warn: #f0b660; --warn-soft: #3a2b12; --bad: #f08a80; --bad-soft: #3d1c19;
+  --shadow: 0 1px 2px rgba(0,0,0,.4); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font: 15px/1.5 var(--font-body); }
+a { color: var(--accent); }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 20px 20px 64px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+header.top { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-end; justify-content: space-between; }
+h1 { font: 700 28px/1.15 var(--font-display); margin: 0; text-wrap: balance; }
+.scan { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+.scan b { color: var(--ink); font-weight: 600; }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: var(--good); margin-right: 6px; }
+.dot.warn { background: var(--warn); } .dot.bad { background: var(--bad); }
+
+.banner { border: 1px solid var(--line); border-left: 4px solid var(--warn); background: var(--surface); border-radius: 8px; padding: 12px 14px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: space-between; }
+.banner.bad { border-left-color: var(--bad); }
+.banner p { margin: 0; }
+
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; text-align: left; box-shadow: var(--shadow); display: grid; gap: 6px; align-content: start; }
+.tile:hover { border-color: var(--accent); }
+.tile .go { all: unset; display: grid; gap: 2px; cursor: pointer; border-radius: 6px; }
+.tile .go:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.tile .exp { justify-self: start; background: none; border: 0; padding: 0; color: var(--muted); font-size: 12.5px; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.tile .exp:hover { color: var(--accent); }
+.tile .exp[disabled] { visibility: hidden; }
+.tile .n { font: 700 30px/1.1 var(--font-display); font-variant-numeric: tabular-nums; }
+.tile .l { font-weight: 600; font-size: 14px; }
+.tile .s { color: var(--muted); font-size: 12.5px; }
+.tile.network .n { color: var(--network); }
+.tile.apply .n { color: var(--accent); }
+
+nav.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+nav.tabs a { text-decoration: none; color: var(--muted); padding: 10px 14px; border-bottom: 3px solid transparent; white-space: nowrap; font-weight: 500; }
+nav.tabs a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
+nav.tabs .c { font-variant-numeric: tabular-nums; background: var(--accent-soft); color: var(--accent); border-radius: 10px; padding: 0 7px; font-size: 12px; margin-left: 6px; }
+nav.tabs a.net .c { background: var(--network-soft); color: var(--network); }
+
+.intro { color: var(--muted); margin: 0; max-width: 72ch; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.toolbar input[type=search] { flex: 1 1 220px; min-width: 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.toolbar select { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.toolbar label { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); font-size: 14px; }
+
+.list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.job { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 14px; padding: 14px; }
+.job.ref { border-left: 4px solid var(--network); }
+.fit { width: 56px; height: 56px; border-radius: 10px; display: grid; place-items: center; font: 700 24px/1 var(--font-display); font-variant-numeric: tabular-nums; background: var(--accent-soft); color: var(--accent); }
+.fit small { font: 500 11px var(--font-body); display: block; margin-top: -2px; }
+.fit.hi { background: var(--good-soft); color: var(--good); }
+.fit.mid { background: var(--warn-soft); color: var(--warn); }
+.job h3 { margin: 0; font-size: 16.5px; line-height: 1.3; }
+.job h3 a { color: var(--ink); text-decoration: none; }
+.job h3 a:hover { text-decoration: underline; }
+.meta { color: var(--muted); font-size: 13.5px; display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: 2px; }
+.meta .co { color: var(--ink); font-weight: 600; }
+.why { margin: 8px 0 0; max-width: 78ch; }
+.also { margin-top: 6px; font-size: 13.5px; color: var(--muted); }
+.count { font: 500 12px var(--font-body); color: var(--muted); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; vertical-align: 2px; margin-left: 4px; }
+table.apps tr.nudge td { background: var(--warn-soft); }
+.tile.warn .s { color: var(--warn); font-weight: 600; }
+details.more { margin-top: 6px; font-size: 14px; }
+details.more summary { cursor: pointer; color: var(--accent); }
+details.more p { margin: 6px 0 0; max-width: 78ch; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chip { font-size: 12.5px; border-radius: 999px; padding: 2px 9px; background: var(--accent-soft); color: var(--accent); }
+.chip.warn { background: var(--warn-soft); color: var(--warn); }
+.chip.bad { background: var(--bad-soft); color: var(--bad); }
+.chip.good { background: var(--good-soft); color: var(--good); }
+.chip.net { background: var(--network-soft); color: var(--network); }
+.people { margin-top: 10px; padding: 10px 12px; border-radius: 8px; background: var(--network-soft); font-size: 14px; }
+.people b { color: var(--network); }
+.people ul { margin: 4px 0 0; padding-left: 18px; }
+.people li { margin: 2px 0; }
+.actions { display: flex; flex-direction: column; gap: 6px; align-items: stretch; min-width: 150px; }
+.btn { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 7px 12px; cursor: pointer; font-weight: 500; font-size: 14px; text-align: center; text-decoration: none; color: var(--ink); }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+:root[data-theme="dark"] .btn.primary { color: #0d1a22; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.primary { color: #0d1a22; } }
+.btn.net { background: var(--network); border-color: var(--network); color: #fff; }
+:root[data-theme="dark"] .btn.net { color: #1a1030; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.net { color: #1a1030; } }
+.btn.quiet { border-color: transparent; color: var(--muted); }
+.btn.quiet:hover { color: var(--bad); border-color: var(--line); }
+.btn[disabled] { opacity: .55; cursor: default; }
+.empty { background: var(--surface); border: 1px dashed var(--line); border-radius: 10px; padding: 22px; color: var(--muted); }
+.empty h3 { margin: 0 0 4px; color: var(--ink); font-size: 16px; }
+
+table.apps { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font-size: 14px; }
+.tablewrap { overflow-x: auto; position: relative; }   /* keeps the hidden labels in wide tables from widening the page */
+table.apps th, table.apps td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.apps th { font-size: 12.5px; color: var(--muted); font-weight: 600; background: var(--paper); }
+table.apps td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.apps select, table.apps input { padding: 5px 7px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); width: 100%; min-width: 120px; }
+form.log { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 8px; align-items: end; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+form.log .wide { grid-column: 1 / -1; }
+form.log .hint { grid-column: 1 / -1; margin: 0; font-size: 13px; color: var(--muted); min-height: 1em; }
+form.log .hint.match { color: var(--accent); font-weight: 500; }
+form.log h3 { grid-column: 1 / -1; margin: 0; font-size: 15px; }
+.listhead { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: flex-start; justify-content: space-between; }
+.listhead .intro { flex: 1 1 420px; margin: 0; }
+.exportfmt { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.exportfmt label { display: inline-flex; gap: 6px; align-items: center; font-size: 14px; }
+#exporttext { min-height: 260px; font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre; overflow-x: auto; }
+form.log label { display: grid; gap: 3px; font-size: 12.5px; color: var(--muted); min-width: 0; }
+form.log input { padding: 7px 9px; border: 1px solid var(--line); border-radius: 7px; background: var(--paper); width: 100%; min-width: 0; }
+
+/* Drawer */
+.scrim { position: fixed; inset: 0; background: rgba(10, 18, 26, .38); display: none; z-index: 20; }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(760px, 100%); background: var(--surface); border-left: 1px solid var(--line); z-index: 21; display: none; grid-template-rows: auto auto minmax(0, 1fr) auto; box-shadow: -8px 0 30px rgba(0,0,0,.15); }
+.open .scrim, .open .drawer { display: grid; }
+.drawer header { padding: 16px 20px 8px; display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.drawer h2 { margin: 0; font: 700 21px/1.2 var(--font-display); text-wrap: balance; }
+.drawer .sub { color: var(--muted); font-size: 14px; margin-top: 2px; }
+.steps { display: flex; gap: 6px; padding: 0 20px 10px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.steps span { font-size: 12.5px; padding: 3px 10px; border-radius: 999px; background: var(--paper); color: var(--muted); }
+.steps span.on { background: var(--accent); color: #fff; }
+.steps span.done { background: var(--good-soft); color: var(--good); }
+.drawer .body { overflow-y: auto; padding: 16px 20px; display: grid; gap: 14px; align-content: start; }
+.drawer footer { border-top: 1px solid var(--line); padding: 12px 20px; display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; align-items: center; }
+.drawer footer .status { margin-right: auto; color: var(--muted); font-size: 13.5px; }
+.q { display: grid; gap: 4px; }
+.q label { font-weight: 600; }
+.q .hint { color: var(--muted); font-size: 13px; }
+.q textarea, .drawer textarea { width: 100%; min-height: 72px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); resize: vertical; }
+.note { font-size: 13.5px; color: var(--muted); background: var(--paper); border-radius: 8px; padding: 10px 12px; }
+.note.bad { color: var(--bad); background: var(--bad-soft); }
+.note.good { color: var(--good); background: var(--good-soft); }
+.thinking { color: var(--muted); font-style: italic; }
+.contacts label { display: flex; gap: 8px; align-items: flex-start; padding: 6px 0; border-bottom: 1px solid var(--line); }
+
+.toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: 10px 14px; border-radius: 10px; display: none; gap: 12px; align-items: center; z-index: 30; box-shadow: var(--shadow); max-width: calc(100% - 32px); }
+.toast.show { display: flex; }
+.open .toast { bottom: 84px; }   /* clear of the drawer's buttons */
+.toast button { background: transparent; border: 1px solid currentColor; border-radius: 6px; color: inherit; padding: 3px 9px; cursor: pointer; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+@media (max-width: 760px) {
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .job { grid-template-columns: 48px minmax(0, 1fr); }
+  .fit { width: 48px; height: 48px; font-size: 20px; }
+  .actions { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; min-width: 0; }
+  .actions .btn { flex: 1 1 auto; }
+  form.log { grid-template-columns: 1fr 1fr; }
+  form.log button[type=submit] { grid-column: 1 / -1; }
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="wrap">
+    <header class="top">
+      <div>
+        <h1>Job search</h1>
+        <div class="scan" id="scanline"><span class="thinking">Loading your sheet…</span></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="btn" id="sheetlink" href="https://docs.google.com/spreadsheets/d/1Ev9khN3h2Psvy0iEP7PqVvZ_CGa5SPXm97Kej5fVNek/edit" target="_blank" rel="noopener">Open the sheet</a>
+        <button class="btn" id="logbtn" type="button">Log an application</button>
+        <button class="btn" id="refresh" type="button">Refresh</button>
+      </div>
+    </header>
+    <div id="banners"></div>
+    <section class="tiles" id="tiles" aria-label="Summary"></section>
+    <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+    <main id="view"></main>
+  </div>
+</div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle">
+  <header><div><h2 id="dtitle"></h2><div class="sub" id="dsub"></div></div><button class="btn quiet" id="dclose" type="button" aria-label="Close">Close</button></header>
+  <div class="steps" id="dsteps"></div>
+  <div class="body" id="dbody"></div>
+  <footer id="dfoot"></footer>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastmsg"></span><button type="button" id="toastundo">Undo</button></div>
+
+<script>
+"use strict";
+// ---------------------------------------------------------------- settings
+const CFG = {
+  sheetId: "1Ev9khN3h2Psvy0iEP7PqVvZ_CGa5SPXm97Kej5fVNek",
+  sheets: "Google Sheets",
+  strongFit: 8,
+  followUpDays: 10,          // an application with no update this long gets a follow-up nudge
+  referralFollowUpDays: 7,   // same for a referral ask with no reply
+  staleHours: 36,            // warn when the scanner hasn't run for this long
+  inProgress: ["Applied", "Interviewing", "Offer"],
+  stages: ["Applied", "Interviewing", "Offer", "Closed"],
+};
+// ---------------------------------------------------------------- state
+const S = {
+  jobs: [], jobsHeader: [], network: [], log: [], companies: [],
+  loaded: { jobs: false, network: false, log: false, companies: false },
+  errors: {},
+  tab: "referrals",
+  filters: { q: "", mode: "all", strong: false, sort: "fit" },
+};
+let mcp = null, sample = null, downloads = null;
+
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const norm = (s) => String(s || "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim();
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+const fmtDate = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ""); if (!m) return iso || ""; return new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString(undefined, { month: "short", day: "numeric" }); };
+const daysAgo = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ""); if (!m) return 999; return Math.floor((Date.now() - new Date(+m[1], +m[2] - 1, +m[3]).getTime()) / 86400000); };
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("jobdash:" + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem("jobdash:" + k, JSON.stringify(v)); } catch {} },
+};
+
+// ---------------------------------------------------------------- connector helpers
+function unwrap(p) {
+  if (p == null) return {};
+  if (typeof p === "string") { try { return unwrap(JSON.parse(p)); } catch { return { text: p }; } }
+  if (p.values || p.files || p.fileContent || p.id) return p;
+  if (p.file && typeof p.file === "object") return p.file;
+  if (p.content && typeof p.content === "object" && !Array.isArray(p.content)) return p.content;
+  if (Array.isArray(p.content)) { const t = p.content.find((b) => b.type === "text"); if (t) return unwrap(t.text); }
+  return p;
+}
+async function call(server, tool, input) {
+  const r = await mcp.callTool(server, tool, input, { cache: false });
+  return unwrap(r.payload ?? r);
+}
+const ERR = {
+  needs_reauth: (s) => `Your ${s} connection has expired. Reconnect ${s} in claude.ai Settings → Connectors, then press Refresh.`,
+  server_not_connected: (s) => `${s} isn't connected to your Claude account. Add it in claude.ai Settings → Connectors, then press Refresh.`,
+  selection_required: (s) => `You have more than one ${s} connector. Choose which one this page uses when claude.ai asks, then press Refresh.`,
+  not_in_manifest: (s) => `This page doesn't have permission to use ${s} yet.`,
+  approval_required: (s) => `This page needs your OK to use ${s}.`,
+  blocked_by_policy: (s) => `Your organization's settings block ${s} for this page.`,
+  server_unavailable: (s) => `${s} didn't answer just now. Your last data is still shown; try Refresh in a minute.`,
+};
+const errText = (e, server) => (ERR[e && e.code] || ((s) => `${s} returned an error: ${(e && e.message) || "unknown error"}`))(server);
+const needsAllow = (e) => e && ["approval_required", "not_in_manifest", "consent_required"].includes(e.code);
+
+// ---------------------------------------------------------------- sheet → objects
+const COLS = { key: "Key", found: "Found", company: "Company", title: "Title", location: "Location", mode: "Work mode", pay: "Pay", fit: "Fit", why: "Why it fits", gaps: "Gaps", lead: "Lead with", flags: "Flags", link: "Link", status: "Status", statusDate: "Status date", notes: "Notes", resume: "Resume used", posting: "Posting", referral: "Referral asked" };
+const colLetter = (i) => { let s = ""; i++; while (i > 0) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
+
+function parseJobs(values) {
+  const [header = [], ...rows] = values || [];
+  S.jobsHeader = header.map((h) => String(h).trim());
+  const idx = {};
+  for (const [k, name] of Object.entries(COLS)) idx[k] = S.jobsHeader.indexOf(name);
+  return rows.map((r, i) => {
+    const o = { row: i + 2 };
+    for (const [k, j] of Object.entries(idx)) o[k] = j >= 0 ? String(r[j] ?? "").trim() : "";
+    o.fit = parseInt(o.fit, 10) || 0;
+    return o;
+  }).filter((o) => o.key || o.title);
+}
+function parseNetwork(values) {
+  const [, ...rows] = values || [];
+  return rows.filter((r) => r[0] && r[1]).map((r) => ({ company: r[0], name: r[1], position: r[2] || "", linkedinCompany: r[3] || "", url: r[4] || "", since: r[5] || "" }));
+}
+function contactsFor(company) {
+  const k = norm(company);
+  return S.network.filter((c) => norm(c.company) === k);
+}
+const isClosed = (j) => /^closed/i.test(j.posting || "");
+const roleKey = (j) => norm(j.company) + "|" + norm(j.title);
+// "Jordan Example (2026-11-17); Riley Sample (2026-11-20)" → [{name, date}]
+function parseAsks(text) {
+  return String(text || "").split(/;\s*/).map((t) => /^(.*?)\s*\((\d{4}-\d{2}-\d{2})\)$/.exec(t.trim())).filter(Boolean).map((m) => ({ name: m[1], date: m[2] }));
+}
+
+// ---------------------------------------------------------------- matching a posting link
+// The same posting can be linked several ways (tracking parameters, a locale in the path, the
+// company's own site vs. its hiring system). Two links are the same job when they match after
+// cleanup, or when they share a job ID and belong to the same company.
+const ID_PARAMS = ["gh_jid", "jobid", "job_id", "jid", "id", "pid", "jk", "reqid", "requisitionid", "positionid", "job"];
+// A job ID is a whole path segment (7001, R0047179, a UUID) or, inside a wordy slug, a long number
+// or letter-prefixed number. Five-digit numbers inside slugs are skipped: they're often ZIP codes.
+const WHOLE_ID = /^(?:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|[a-z]{0,4}-?\d{4,})$/i;
+const ID_RE = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|(?<![a-z0-9-])[a-z]{1,4}-?\d{5,}(?![a-z0-9])|\d{6,}/gi;
+// Hosts that serve many companies' boards: there a shared ID only counts within the same board.
+const SHARED_HOST = /(^|\.)(myworkdaysite\.com|greenhouse\.io|lever\.co|ashbyhq\.com|smartrecruiters\.com|rippling\.com|comeet\.com|comeet\.co|linkedin\.com|indeed\.com)$/;
+const linkCache = new Map();
+function linkInfo(url) {
+  url = String(url || "").trim();
+  if (!url) return null;
+  if (linkCache.has(url)) return linkCache.get(url);
+  let info = null;
+  try {
+    const u = new URL(/^https?:/i.test(url) ? url : "https://" + url);
+    const host = u.hostname.toLowerCase().replace(/^www\./, "");
+    let path = decodeURIComponent(u.pathname).toLowerCase().replace(/\/(?:[a-z]{2}[-_][a-z]{2}|[a-z]{2})(?=\/)/g, "").replace(/\/+$/, "");
+    const q = {};
+    for (const [k, v] of u.searchParams) if (ID_PARAMS.includes(k.toLowerCase()) && v) q[k.toLowerCase()] = v.toLowerCase();
+    const qs = Object.keys(q).sort().map((k) => k + "=" + q[k]).join("&");
+    const ids = new Set();
+    const add = (t) => ids.add(t.toLowerCase().replace(/-/g, ""));
+    for (const seg of path.split("/").filter(Boolean)) {
+      if (WHOLE_ID.test(seg)) add(seg);
+      else for (const m of seg.replace(/[_.]/g, " ").matchAll(ID_RE)) add(m[0]);
+    }
+    for (const v of Object.values(q)) if (/\d{4,}|^[0-9a-f-]{36}$/.test(v)) add(v);
+    info = { host, path, board: path.split("/").filter(Boolean).slice(0, 2).join("/"), canon: host + path + (qs ? "?" + qs : ""), ids };
+  } catch { info = null; }
+  linkCache.set(url, info);
+  return info;
+}
+function sameCompany(a, b) {
+  const x = norm(a), y = norm(b);
+  if (!x || !y) return false;
+  return x === y || (" " + y + " ").includes(" " + x + " ") || (" " + x + " ").includes(" " + y + " ");
+}
+function sameJob(a, b) {          // a, b: jobs (company + link)
+  const x = linkInfo(a.link), y = linkInfo(b.link);
+  if (!x || !y) return false;
+  if (x.canon === y.canon) return true;
+  if (![...x.ids].some((t) => y.ids.has(t))) return false;
+  if (sameCompany(a.company, b.company)) return true;
+  if (x.host !== y.host) return false;
+  return !SHARED_HOST.test(x.host) || x.board === y.board;
+}
+// The company a pasted link belongs to, from the careers URLs in the Companies tab.
+function companyFromLink(url) {
+  const x = linkInfo(url);
+  if (!x) return "";
+  let best = "", bestLen = 0;
+  const byHost = new Set();
+  for (const c of S.companies) {
+    const y = linkInfo(c.url);
+    if (!y || y.host !== x.host) continue;
+    byHost.add(c.name);
+    if (y.path && (x.path === y.path || x.path.startsWith(y.path + "/")) && y.path.length > bestLen) { best = c.name; bestLen = y.path.length; }
+  }
+  if (best) return best;
+  return byHost.size === 1 ? [...byHost][0] : "";
+}
+// A readable title from a link's slug, e.g. ".../job/New-York/Senior-Program-Manager_R12345".
+function titleFromLink(url) {
+  const x = linkInfo(url);
+  if (!x) return "";
+  const parts = x.path.split("/").map((p) => p.replace(ID_RE, " ").replace(/[-_+]+/g, " ").replace(/\s+/g, " ").trim())
+    .filter((p) => /[a-z]{3,}/.test(p) && !/\b(jobs?|careers?|details?|positions?|apply|search|global|requisitions?|jobdetail|hiring|talent|recruiting|openings?)\b/.test(p));
+  // The longest wordy segment; on a tie the later one (titles usually follow the location).
+  const best = parts.map((p, i) => [p, i]).sort((a, b) => (b[0].split(" ").length - a[0].split(" ").length) || (b[1] - a[1]))[0]?.[0] || "";
+  if (best.split(" ").length < 2) return "";
+  const small = new Set(["and", "of", "the", "for", "to", "in", "a", "an", "at", "on", "or"]);
+  return best.split(" ").map((w, i) => (i && small.has(w)) ? w : w === "ii" || w === "iii" || w === "vp" || w === "pmo" || w === "tpm" ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1)).join(" ");
+}
+
+// ---------------------------------------------------------------- grouping
+// One role can be posted several times (usually once per city). Postings with the same company and
+// title are shown as one group; actions apply to every posting in it.
+function makeGroups(jobs) {
+  const map = new Map();
+  for (const j of jobs) {
+    const k = roleKey(j);
+    if (!map.has(k)) map.set(k, []);
+    map.get(k).push(j);
+  }
+  return [...map.values()].map((list) => {
+    list.sort((a, b) => b.fit - a.fit || (b.found || "").localeCompare(a.found || ""));
+    const lead = list[0];
+    const asks = list.flatMap((j) => parseAsks(j.referral)).sort((a, b) => b.date.localeCompare(a.date));
+    const locations = [...new Set(list.map((j) => j.location).filter(Boolean))];
+    return {
+      id: lead.key, lead, jobs: list, asks, locations,
+      fit: lead.fit, mode: lead.mode, title: lead.title, company: lead.company, found: list.map((j) => j.found).sort().pop() || "",
+      search: norm([lead.title, lead.company, locations.join(" "), lead.why].join(" ")),
+    };
+  });
+}
+function groups() {
+  const statusOf = (j) => j.status.toLowerCase();
+  const stages = CFG.stages.map((s) => s.toLowerCase());
+  const appJobs = S.jobs.filter((j) => stages.includes(statusOf(j)));
+  const hiddenJobs = S.jobs.filter((j) => statusOf(j) === "not interested");
+  // A role you've applied to or passed on stays out of your lists, even when it's re-posted later.
+  const handled = new Set([...appJobs, ...hiddenJobs].map(roleKey));
+  // ...and so does a posting whose link matches one you logged yourself.
+  const handledLinks = [...appJobs, ...hiddenJobs].filter((j) => j.link);
+  const isHandled = (j) => handled.has(roleKey(j)) || (j.link && handledLinks.some((h) => sameJob(h, j)));
+  const open = makeGroups(S.jobs.filter((j) => !j.status && !isClosed(j) && !isHandled(j)));
+  const referrals = open.filter((g) => contactsFor(g.company).length);
+  const apply = open.filter((g) => !contactsFor(g.company).length);
+  const apps = makeGroups(appJobs).map((g) => {
+    g.jobs.sort((a, b) => (b.statusDate || "").localeCompare(a.statusDate || ""));
+    g.stage = g.jobs[0].status;
+    g.since = g.jobs[0].statusDate;
+    return g;
+  });
+  const hidden = makeGroups(hiddenJobs);
+  S.groupIndex = new Map([...open, ...apps, ...hidden].map((g) => [g.id, g]));
+  return { referrals, apply, apps, hidden };
+}
+const needsFollowUp = (g) => g.stage === "Applied" && daysAgo(g.since) >= CFG.followUpDays;
+function applyFilters(list) {
+  const f = S.filters, q = norm(f.q);
+  let out = list.filter((g) => {
+    if (f.strong && g.fit < CFG.strongFit) return false;
+    if (f.mode !== "all" && (g.mode || "unknown").toLowerCase() !== f.mode) return false;
+    if (q && !g.search.includes(q)) return false;
+    return true;
+  });
+  out.sort(f.sort === "new" ? (a, b) => (b.found || "").localeCompare(a.found || "") || b.fit - a.fit
+                            : (a, b) => b.fit - a.fit || (b.found || "").localeCompare(a.found || ""));
+  return out;
+}
+
+// ---------------------------------------------------------------- rendering
+const TABS = [
+  { id: "referrals", label: "Referral opportunities", cls: "net" },
+  { id: "apply", label: "Apply now" },
+  { id: "applications", label: "My applications" },
+  { id: "hidden", label: "Not interested" },
+];
+
+function render() {
+  const g = groups();
+  renderScanLine();
+  renderTiles(g);
+  const counts = { referrals: g.referrals.length, apply: g.apply.length, applications: g.apps.length, hidden: g.hidden.length };
+  $("#tabs").innerHTML = TABS.map((t) => `<a href="#${t.id}" class="${t.cls || ""}" ${S.tab === t.id ? 'aria-current="page"' : ""}>${esc(t.label)}<span class="c">${counts[t.id]}</span></a>`).join("");
+  const v = $("#view");
+  if (!S.loaded.jobs) { v.innerHTML = S.errors.jobs ? "" : `<div class="empty"><span class="thinking">Reading the Jobs tab…</span></div>`; return; }
+  if (S.tab === "applications") return renderApplications(v, g.apps);
+  if (S.tab === "hidden") return renderHidden(v, g.hidden);
+  const list = S.tab === "referrals" ? g.referrals : g.apply;
+  const intro = {
+    referrals: "Good matches at companies where you know someone. Reach out for a referral before you apply; \"Ask for a referral\" drafts a short LinkedIn message for you to send and keeps track of who you've asked.",
+    apply: "Good matches with no one in your network at the company yet. Highest fit first.",
+  }[S.tab];
+  const filtered = applyFilters(list);
+  S.shown = { key: S.tab, label: S.tab === "referrals" ? "Referral opportunities" : "Apply now", groups: filtered, filtered: filtered.length !== list.length };
+  v.innerHTML = `<div class="list">
+    <div class="listhead"><p class="intro">${esc(intro)}</p>${exportButton(filtered.length, filtered.length !== list.length)}</div>
+    ${toolbar()}
+    ${filtered.length ? filtered.map(card).join("") : emptyState(list.length)}
+  </div>`;
+  bindToolbar();
+}
+
+function parseScanTime(at) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})\s+(\d{1,2}):(\d{2})/.exec(at || "");
+  return m ? new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]) : null;
+}
+function renderScanLine() {
+  const el = $("#scanline");
+  const last = S.log[S.log.length - 1];
+  const parts = [];
+  if (last) {
+    const failed = last.failed && last.failed !== "None" ? last.failed.split(/,\s*(?![^()]*\))/).filter(Boolean) : [];
+    const when = parseScanTime(last.at);
+    const hours = when ? (Date.now() - when.getTime()) / 3600000 : 0;
+    const stale = hours > CFG.staleHours;
+    const cls = stale || failed.length > 10 ? "bad" : failed.length ? "warn" : "";
+    const label = when ? when.toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : last.at;
+    parts.push(`<span><i class="dot ${cls}"></i>Last scan <b>${esc(label)}</b></span>`);
+    parts.push(`<span>${esc(last.companies)} companies read</span>`);
+    parts.push(`<span>${esc(last.added)} added</span>`);
+    if (failed.length) parts.push(`<span title="${esc(failed.join("\n"))}">${failed.length} feed${failed.length > 1 ? "s" : ""} failed</span>`);
+    showBanner("stale", stale ? `<p><b>The scanner hasn't run since ${esc(label)}.</b> New jobs won't appear until it does. In GitHub, open your job-scanner repository → Actions → Daily job scan, and check the latest run for an error.</p>` : "");
+  } else if (S.loaded.log) {
+    parts.push(`<span><i class="dot warn"></i>No scans yet. The scanner fills this page after its first run.</span>`);
+  }
+  if (S.loaded.network) parts.push(`<span>${S.network.length} contacts at ${new Set(S.network.map((c) => norm(c.company))).size} of your companies</span>`);
+  if (parts.length) el.innerHTML = parts.join("");
+}
+
+function renderTiles(g) {
+  const strong = g.apply.filter((x) => x.fit >= CFG.strongFit).length;
+  const prog = g.apps.filter((x) => CFG.inProgress.includes(x.stage));
+  const follow = g.apps.filter(needsFollowUp).length;
+  const week = g.apps.filter((x) => x.stage === "Applied" && daysAgo(x.since) <= 7).length;
+  const interviews = g.apps.filter((x) => ["Interviewing", "Offer"].includes(x.stage)).length;
+  const peopleAt = new Set(g.referrals.map((x) => norm(x.company))).size;
+  const waiting = g.referrals.filter((x) => x.asks.length && daysAgo(x.asks[0].date) >= CFG.referralFollowUpDays).length;
+  const t = (cls, tab, n, l, s, exp) => `<div class="tile ${cls}"><button type="button" class="go" data-go="${tab}"><span class="n">${n}</span><span class="l">${l}</span><span class="s">${s}</span></button><button type="button" class="exp" data-export="${exp}" ${n ? "" : "disabled"} aria-label="Export the links for ${esc(l)}">Export links</button></div>`;
+  $("#tiles").innerHTML =
+    t("network", "referrals", g.referrals.length, "Referral opportunities", waiting ? `${waiting} referral ask${waiting === 1 ? " needs" : "s need"} a follow-up` : `at ${peopleAt} compan${peopleAt === 1 ? "y" : "ies"} where you know someone`, "referrals") +
+    t("apply", "apply", g.apply.length, "Apply now", `${strong} strong (8+)`, "apply") +
+    t(follow ? "warn" : "", "applications", prog.length, "Applications in progress", follow ? `${follow} need${follow === 1 ? "s" : ""} a follow-up` : `${week} applied in the last 7 days`, "progress") +
+    t("", "applications", interviews, "Interviews and offers", interviews ? "keep the stage current in My applications" : "none yet", "interviews");
+  $("#tiles").querySelectorAll("[data-go]").forEach((b) => b.onclick = () => go(b.dataset.go));
+}
+
+function toolbar() {
+  const f = S.filters;
+  return `<div class="toolbar">
+    <label class="vh" for="fq">Search</label><input id="fq" type="search" placeholder="Search title, company, location" value="${esc(f.q)}">
+    <label for="fmode">Work mode</label><select id="fmode">${["all", "remote", "hybrid", "onsite", "unknown"].map((m) => `<option value="${m}" ${f.mode === m ? "selected" : ""}>${m === "all" ? "Any" : m[0].toUpperCase() + m.slice(1)}</option>`).join("")}</select>
+    <label for="fsort">Sort</label><select id="fsort"><option value="fit" ${f.sort === "fit" ? "selected" : ""}>Best fit</option><option value="new" ${f.sort === "new" ? "selected" : ""}>Newest</option></select>
+    <label><input id="fstrong" type="checkbox" ${f.strong ? "checked" : ""}> 8+ only</label>
+  </div>`;
+}
+function bindToolbar() {
+  const q = $("#fq");
+  if (!q) return;
+  q.oninput = () => { S.filters.q = q.value; const pos = q.selectionStart; render(); const nq = $("#fq"); nq.focus(); nq.setSelectionRange(pos, pos); };
+  $("#fmode").onchange = (e) => { S.filters.mode = e.target.value; render(); };
+  $("#fsort").onchange = (e) => { S.filters.sort = e.target.value; render(); };
+  $("#fstrong").onchange = (e) => { S.filters.strong = e.target.checked; render(); };
+}
+function emptyState(total) {
+  if (total) return `<div class="empty"><h3>Nothing matches these filters</h3>Clear the search or filters to see all ${total}.</div>`;
+  if (!S.jobs.length) return `<div class="empty"><h3>No jobs yet</h3>The scanner adds jobs to the Jobs tab of your sheet each morning. Once it has run, they appear here.</div>`;
+  return `<div class="empty"><h3>All clear</h3>Nothing waiting in this list. New jobs land here after each morning's scan.</div>`;
+}
+
+function card(g) {
+  const j = g.lead;
+  const people = contactsFor(g.company);
+  const fitCls = g.fit >= CFG.strongFit ? "hi" : g.fit >= 6 ? "mid" : "";
+  const chips = [];
+  if (g.jobs.some((x) => daysAgo(x.found) <= 1)) chips.push(`<span class="chip good">New</span>`);
+  for (const f of (j.flags || "").split(/;\s*/).filter(Boolean)) chips.push(`<span class="chip warn">${esc(f)}</span>`);
+  if (g.asks.length) {
+    const a = g.asks[0], d = daysAgo(a.date);
+    chips.push(d >= CFG.referralFollowUpDays
+      ? `<span class="chip warn">Asked ${esc(a.name)} ${d} days ago. Follow up, or apply without the referral?</span>`
+      : `<span class="chip net">Asked ${esc(a.name)} ${d === 0 ? "today" : d === 1 ? "yesterday" : d + " days ago"}</span>`);
+  }
+  const where = g.locations.length > 1 ? `${esc(g.locations[0])} + ${g.locations.length - 1} more` : esc(g.locations[0] || "");
+  const meta = [`<span class="co">${esc(g.company)}</span>`, where && `<span>${where}</span>`,
+    j.mode && j.mode !== "unknown" && `<span>${esc(j.mode[0].toUpperCase() + j.mode.slice(1))}</span>`,
+    `<span>${esc(j.pay || "Pay not listed")}</span>`, g.found && `<span>Found ${esc(fmtDate(g.found))}</span>`].filter(Boolean).join("");
+  const others = g.jobs.slice(1).filter((x) => x.link);
+  const otherHtml = others.length ? `<div class="also">Also posted for ${others.map((x) => `<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.location || "another location")}</a>`).join(" · ")}</div>` : "";
+  const more = (j.gaps || j.lead) ? `<details class="more"><summary>Gaps and what to lead with</summary>${j.gaps ? `<p><b>Gaps:</b> ${esc(j.gaps)}</p>` : ""}${j.lead ? `<p><b>Lead with:</b> ${esc(j.lead)}</p>` : ""}</details>` : "";
+  const asked = new Set(g.asks.map((a) => norm(a.name)));
+  const peopleHtml = people.length ? `<div class="people"><b>You know ${people.length} ${people.length === 1 ? "person" : "people"} at ${esc(g.company)}</b><ul>${people.slice(0, 4).map((p) => `<li>${esc(p.name)}${p.position ? ` — ${esc(p.position)}` : ""}${p.url ? ` · <a href="${esc(p.url)}" target="_blank" rel="noopener">LinkedIn</a>` : ""}${asked.has(norm(p.name)) ? ` · <i>asked</i>` : ""}</li>`).join("")}${people.length > 4 ? `<li>and ${people.length - 4} more in the Network tab</li>` : ""}</ul></div>` : "";
+  const k = esc(g.id);
+  return `<article class="job ${people.length ? "ref" : ""}">
+    <div class="fit ${fitCls}" aria-label="Fit ${g.fit} out of 10">${g.fit || "–"}<small>/10</small></div>
+    <div>
+      <h3><a href="${esc(j.link)}" target="_blank" rel="noopener">${esc(g.title)}</a>${g.jobs.length > 1 ? ` <span class="count">${g.jobs.length} postings</span>` : ""}</h3>
+      <div class="meta">${meta}</div>
+      ${j.why ? `<p class="why">${esc(j.why)}</p>` : ""}
+      ${otherHtml}
+      ${more}
+      ${chips.length ? `<div class="chips">${chips.join("")}</div>` : ""}
+      ${peopleHtml}
+    </div>
+    <div class="actions">
+      ${j.link ? `<a class="btn primary" href="${esc(j.link)}" target="_blank" rel="noopener">Open job posting ↗</a>` : `<span class="btn" aria-disabled="true">No posting link</span>`}
+      ${people.length ? `<button class="btn net" type="button" data-act="refer" data-key="${k}">${g.asks.length ? "Referral: ask or log" : "Ask for a referral"}</button>` : ""}
+      <button class="btn" type="button" data-act="applied" data-key="${k}">Mark applied</button>
+      <button class="btn quiet" type="button" data-act="nope" data-key="${k}">Not interested</button>
+    </div>
+  </article>`;
+}
+
+function renderApplications(v, apps) {
+  apps = [...apps].sort((a, b) => (needsFollowUp(b) - needsFollowUp(a)) || (b.since || "").localeCompare(a.since || ""));
+  S.shown = { key: "applications", label: "My applications", groups: apps, filtered: false };
+  const draft = S.logDraft || {};
+  v.innerHTML = `<div class="list">
+    <div class="listhead"><p class="intro">Everything you've applied to, with the ones that need a nudge first. Jobs here no longer show in the other lists, and the scanner's later finds of the same role are hidden too. Notes save when you leave the box; to link the resume you sent, paste its Drive link into the "Resume used" column of the Jobs tab.</p>${exportButton(apps.length)}</div>
+    <form class="log" id="logform">
+      <h3>Applied somewhere the dashboard hasn't shown you yet?</h3>
+      <label class="wide">Link to the job posting<input id="llink" type="url" inputmode="url" placeholder="Paste the link, e.g. https://jobs.example.com/12345" value="${esc(draft.link || "")}"></label>
+      <p class="hint" id="lhint" aria-live="polite"></p>
+      <label>Company<input id="lcompany" required list="companylist" autocomplete="off" value="${esc(draft.company || "")}"></label>
+      <label>Job title<input id="ltitle" required value="${esc(draft.title || "")}"></label>
+      <label>Applied on<input id="ldate" type="date" value="${esc(draft.date || today())}"></label>
+      <button class="btn primary" type="submit">Log it</button>
+      <datalist id="companylist">${[...new Set(S.companies.map((c) => c.name))].map((n) => `<option value="${esc(n)}">`).join("")}</datalist>
+    </form>
+    ${apps.length ? `<div class="tablewrap"><table class="apps"><thead><tr><th>Applied</th><th>Company</th><th>Role</th><th>Stage</th><th>Resume used</th><th>Notes</th><th></th></tr></thead><tbody>
+      ${apps.map((g) => {
+        const j = g.jobs[0], resume = (g.jobs.find((x) => x.resume) || {}).resume, closed = g.jobs.every(isClosed);
+        const follow = needsFollowUp(g) ? `<div><span class="chip warn">No update in ${daysAgo(g.since)} days. Follow up?</span></div>` : "";
+        return `<tr class="${needsFollowUp(g) ? "nudge" : ""}">
+        <td class="num">${esc(fmtDate(g.since) || "—")}</td>
+        <td>${esc(g.company)}</td>
+        <td>${j.link ? `<a href="${esc(j.link)}" target="_blank" rel="noopener">${esc(g.title)}</a>` : esc(g.title)}${closed ? ` <span class="chip">Posting closed</span>` : ""}${follow}</td>
+        <td><label class="vh" for="st-${esc(g.id)}">Stage</label><select id="st-${esc(g.id)}" data-stage="${esc(g.id)}">${CFG.stages.map((s) => `<option ${s === g.stage ? "selected" : ""}>${s}</option>`).join("")}</select></td>
+        <td>${resume ? `<a href="${esc(resume)}" target="_blank" rel="noopener">Open</a>` : "—"}</td>
+        <td><label class="vh" for="nt-${esc(g.id)}">Notes</label><input id="nt-${esc(g.id)}" data-notes="${esc(g.id)}" value="${esc(j.notes)}" placeholder="Recruiter, next step…"></td>
+        <td><button class="btn quiet" type="button" data-act="reopen" data-key="${esc(g.id)}">Move back</button></td>
+      </tr>`; }).join("")}
+    </tbody></table></div>` : `<div class="empty"><h3>No applications yet</h3>Press "Mark applied" on a job, or log one you applied to elsewhere with the form above.</div>`}
+  </div>`;
+  $("#logform").onsubmit = logApplication;
+  bindLogForm();
+  v.querySelectorAll("[data-stage]").forEach((s) => s.onchange = () => setGroupStatus(S.groupIndex.get(s.dataset.stage), s.value, { quiet: true }));
+  v.querySelectorAll("[data-notes]").forEach((i) => i.onchange = () => { const g = S.groupIndex.get(i.dataset.notes); saveCell(g && g.jobs[0], "notes", i.value); });
+}
+function renderHidden(v, list) {
+  S.shown = { key: "hidden", label: "Not interested", groups: list, filtered: false };
+  v.innerHTML = `<div class="list"><div class="listhead"><p class="intro">Jobs you passed on. They stay out of your lists, re-posts included; move one back if you change your mind.</p>${exportButton(list.length)}</div>
+    ${list.length ? list.sort((a, b) => (b.lead.statusDate || "").localeCompare(a.lead.statusDate || "")).map((g) => `<article class="job"><div class="fit">${g.fit || "–"}<small>/10</small></div>
+      <div><h3><a href="${esc(g.lead.link)}" target="_blank" rel="noopener">${esc(g.title)}</a></h3><div class="meta"><span class="co">${esc(g.company)}</span><span>${esc(g.locations.join(" · "))}</span><span>Passed ${esc(fmtDate(g.lead.statusDate))}</span></div></div>
+      <div class="actions"><button class="btn" type="button" data-act="reopen" data-key="${esc(g.id)}">Move back to my lists</button></div></article>`).join("")
+      : `<div class="empty"><h3>Nothing here</h3>Jobs you mark "Not interested" collect here.</div>`}</div>`;
+}
+
+// ---------------------------------------------------------------- navigation & events
+function go(tab) { if (location.hash !== "#" + tab) location.hash = tab; else { S.tab = tab; render(); } }
+function fromHash() { const h = location.hash.replace("#", ""); S.tab = TABS.some((t) => t.id === h) ? h : (groups().referrals.length || !S.loaded.jobs ? "referrals" : "apply"); render(); }
+let firstJobs = true;
+// Pick the opening tab once both the jobs and the network have loaded (referrals depend on both).
+function onFirstJobs() { if (firstJobs && S.loaded.jobs && (S.loaded.network || S.errors.network)) { firstJobs = false; if (!location.hash) fromHash(); } }
+window.addEventListener("hashchange", fromHash);
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-act]");
+  if (!b) return;
+  const g = S.groupIndex && S.groupIndex.get(b.dataset.key);
+  if (!g) return;
+  const act = b.dataset.act;
+  if (act === "applied") setGroupStatus(g, "Applied");
+  else if (act === "nope") setGroupStatus(g, "Not interested");
+  else if (act === "reopen") setGroupStatus(g, "");
+  else if (act === "refer") openReferral(g);
+});
+
+
+// ---------------------------------------------------------------- toast
+let toastTimer = null;
+function toast(msg, undo) {
+  $("#toastmsg").textContent = msg;
+  const u = $("#toastundo");
+  u.style.display = undo ? "" : "none";
+  u.onclick = () => { hideToast(); undo && undo(); };
+  $("#toast").classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(hideToast, 7000);
+}
+function hideToast() { $("#toast").classList.remove("show"); }
+
+// ---------------------------------------------------------------- writes
+async function findRow(key) {
+  const p = await call(CFG.sheets, "get_values", { spreadsheetId: CFG.sheetId, range: "Jobs!A:A" });
+  const i = (p.values || []).findIndex((r) => r && r[0] === key);
+  if (i < 1) throw { code: "row_missing", message: "That job is no longer in the Jobs tab." };
+  return i + 1;
+}
+function colOf(field) {
+  const i = S.jobsHeader.indexOf(COLS[field]);
+  if (i < 0) throw { code: "column_missing", message: `The Jobs tab has no "${COLS[field]}" column.` };
+  return colLetter(i);
+}
+async function writeFields(j, fields) {
+  const row = await findRow(j.key);
+  for (const [field, value] of Object.entries(fields)) {
+    const c = colOf(field);
+    await call(CFG.sheets, "update_values", { spreadsheetId: CFG.sheetId, range: `Jobs!${c}${row}`, values: [[value]] });
+  }
+}
+// Applies to every posting of the role (a group), with one toast and one Undo for all of them.
+function setGroupStatus(g, status, opts = {}) {
+  if (!g) return;
+  const befores = g.jobs.map((j) => ({ j, status: j.status, statusDate: j.statusDate }));
+  for (const { j, status: was, statusDate } of befores) {
+    const date = status ? (opts.date || (status === was ? statusDate : today())) : "";
+    Object.assign(j, { status, statusDate: date });
+    markPending(j, { status, statusDate: date });
+  }
+  render();
+  if (!opts.quiet) {
+    const n = g.jobs.length > 1 ? ` (${g.jobs.length} postings)` : "";
+    const msg = status === "Applied" ? `Marked applied: ${g.title}${n}` : status === "Not interested" ? `Hidden: ${g.title}${n}` : status ? `Stage set to ${status}` : `Moved back: ${g.title}`;
+    toast(msg, () => {
+      for (const b of befores) { Object.assign(b.j, { status: b.status, statusDate: b.statusDate }); markPending(b.j, { status: b.status, statusDate: b.statusDate }); persist(b.j, b.status, b.statusDate); }
+      render();
+    });
+  }
+  for (const b of befores) persist(b.j, b.j.status, b.j.statusDate, { status: b.status, statusDate: b.statusDate });
+}
+function persist(j, status, date, revertTo) {
+  return enqueue(j.key, async () => {
+    try {
+      const row = await findRow(j.key);
+      const c1 = colOf("status"), c2 = colOf("statusDate");
+      await call(CFG.sheets, "update_values", { spreadsheetId: CFG.sheetId, range: `Jobs!${c1}${row}:${c2}${row}`, values: [[status, date]] });
+    } catch (e) {
+      pending.delete(j.key);
+      if (revertTo) { Object.assign(j, revertTo); render(); }
+      toast(`Couldn't save to your sheet. ${e.code ? errText(e, CFG.sheets) : e.message || ""}`);
+    }
+  });
+}
+async function saveCell(j, field, value, okMsg = "Saved") {
+  if (!j) return;
+  const before = j[field];
+  j[field] = value;
+  markPending(j, { [field]: value });
+  render();
+  await enqueue(j.key, async () => {
+    try { await writeFields(j, { [field]: value }); toast(okMsg); }
+    catch (e) { pending.delete(j.key); j[field] = before; render(); toast(`Couldn't save. ${e.code ? errText(e, CFG.sheets) : e.message || ""}`); }
+  });
+}
+// The log form: paste a link and the company and title fill in where they can be worked out.
+// A link that matches a job already on the dashboard marks that job applied instead of adding a copy.
+function matchExisting(link, company) {
+  if (!linkInfo(link)) return null;
+  const probe = { link, company };
+  return S.jobs.find((j) => j.link && sameJob(probe, j)) || null;
+}
+function sectionOf(j) {
+  const st = (j.status || "").toLowerCase();
+  if (CFG.stages.map((x) => x.toLowerCase()).includes(st)) return "My applications";
+  if (st === "not interested") return "Not interested";
+  if (isClosed(j)) return "a closed posting";
+  return contactsFor(j.company).length ? "Referral opportunities" : "Apply now";
+}
+function bindLogForm() {
+  const link = $("#llink"), co = $("#lcompany"), ti = $("#ltitle"), dt = $("#ldate"), hint = $("#lhint");
+  const auto = { company: "", title: "" };
+  const saveDraft = () => { S.logDraft = { link: link.value, company: co.value, title: ti.value, date: dt.value }; };
+  const update = () => {
+    const url = link.value.trim();
+    hint.className = "hint";
+    hint.textContent = "";
+    if (!url) return;
+    if (!linkInfo(url)) { hint.textContent = "That doesn't look like a web link. Paste the full address of the posting."; return; }
+    const hit = matchExisting(url, co.value);
+    if (hit) {
+      if (!co.value || co.value === auto.company) co.value = auto.company = hit.company;
+      if (!ti.value || ti.value === auto.title) ti.value = auto.title = hit.title;
+      hint.className = "hint match";
+      hint.textContent = sectionOf(hit) === "My applications"
+        ? `You've already logged this one: ${hit.title} at ${hit.company} (${hit.status}).`
+        : `This is ${hit.title} at ${hit.company}, already in ${sectionOf(hit)}. Logging it moves it to My applications.`;
+      return;
+    }
+    const c = companyFromLink(url), t = titleFromLink(url);
+    if (c && (!co.value || co.value === auto.company)) co.value = auto.company = c;
+    if (t && (!ti.value || ti.value === auto.title)) ti.value = auto.title = t;
+    hint.textContent = c || t ? "Filled in from the link. Check the company and title before you log it." : "Add the company and job title, then log it.";
+  };
+  link.oninput = () => { update(); saveDraft(); };
+  co.oninput = ti.oninput = dt.oninput = saveDraft;
+  if (link.value) update();
+}
+function focusLogForm() {
+  go("applications");
+  setTimeout(() => { const l = $("#llink"); if (l) { l.scrollIntoView({ block: "center" }); l.focus(); } }, 50);
+}
+async function logApplication(e) {
+  e.preventDefault();
+  const company = $("#lcompany").value.trim(), title = $("#ltitle").value.trim(), link = $("#llink").value.trim(), date = $("#ldate").value || today();
+  if (!company || !title) return;
+  const hit = link ? matchExisting(link, company) : null;
+  if (hit) {
+    S.logDraft = null;
+    if (sectionOf(hit) === "My applications") { toast(`Already logged: ${hit.title} at ${hit.company}`); render(); return; }
+    groups();
+    const g = [...S.groupIndex.values()].find((x) => x.jobs.includes(hit)) || { id: hit.key, jobs: [hit], title: hit.title };
+    setGroupStatus(g, "Applied", { date });
+    return;
+  }
+  const row = S.jobsHeader.map(() => "");
+  const set = (f, v) => { const i = S.jobsHeader.indexOf(COLS[f]); if (i >= 0) row[i] = v; };
+  const key = "manual:" + Date.now();
+  set("key", key); set("found", date); set("company", company); set("title", title); set("link", link); set("status", "Applied"); set("statusDate", date);
+  try {
+    await call(CFG.sheets, "append_values", { spreadsheetId: CFG.sheetId, range: "Jobs!A1", values: [row] });
+    const j = { row: 0, key, found: date, company, title, location: "", mode: "", pay: "", fit: 0, why: "", gaps: "", lead: "", flags: "", link, status: "Applied", statusDate: date, notes: "", resume: "", posting: "", referral: "" };
+    S.jobs.push(j);
+    S.logDraft = null;
+    markPending(j, { status: "Applied" });
+    toast(`Logged: ${title} at ${company}`);
+    render();
+  } catch (err) { toast(`Couldn't add it to your sheet. ${errText(err, CFG.sheets)}`); }
+}
+
+// ---------------------------------------------------------------- exporting links
+function exportButton(n, filtered) {
+  return n ? `<button class="btn" type="button" data-export="shown">Export ${filtered ? "these " : ""}links (${n})</button>` : "";
+}
+function exportSet(key) {
+  const g = groups();
+  const prog = g.apps.filter((x) => CFG.inProgress.includes(x.stage));
+  const sets = {
+    referrals: { label: "Referral opportunities", groups: g.referrals },
+    apply: { label: "Apply now", groups: g.apply },
+    progress: { label: "Applications in progress", groups: prog },
+    interviews: { label: "Interviews and offers", groups: g.apps.filter((x) => ["Interviewing", "Offer"].includes(x.stage)) },
+  };
+  if (key === "shown") return S.shown;
+  return sets[key];
+}
+const sortForExport = (list) => [...list].sort((a, b) => (b.fit - a.fit) || a.company.localeCompare(b.company));
+function exportRows(set) {
+  return sortForExport(set.groups).map((g) => {
+    const j = g.lead;
+    return {
+      company: g.company, title: g.title, location: g.locations.join("; "), mode: j.mode && j.mode !== "unknown" ? j.mode : "",
+      fit: g.fit || "", pay: j.pay || "", stage: g.stage || "", date: g.stage ? (g.since || "") : (g.found || ""),
+      link: j.link || "", others: g.jobs.slice(1).map((x) => x.link).filter(Boolean).join(" "),
+    };
+  });
+}
+const COLS_OUT = [["company", "Company"], ["title", "Title"], ["location", "Location"], ["mode", "Work mode"], ["fit", "Fit"], ["pay", "Pay"], ["stage", "Stage"], ["date", "Date"], ["link", "Link"], ["others", "Other postings"]];
+function exportText(rows, fmt) {
+  if (fmt === "links") return rows.map((r) => r.link).filter(Boolean).join("\n");
+  if (fmt === "list") return rows.map((r) => `${r.title} — ${r.company}${r.location ? ` (${r.location})` : ""}${r.fit ? ` · fit ${r.fit}/10` : ""}\n${r.link || "(no link)"}`).join("\n\n");
+  const cell = (v) => String(v ?? "").replace(/[\t\r\n]+/g, " ");
+  return [COLS_OUT.map((c) => c[1]).join("\t"), ...rows.map((r) => COLS_OUT.map((c) => cell(r[c[0]])).join("\t"))].join("\n");
+}
+function toCsv(rows) {
+  const q = (v) => { const t = String(v ?? ""); return /[",\n\r]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
+  return [COLS_OUT.map((c) => q(c[1])).join(","), ...rows.map((r) => COLS_OUT.map((c) => q(r[c[0]])).join(","))].join("\r\n") + "\r\n";
+}
+function openExport(key) {
+  const set = exportSet(key);
+  if (!set || !set.groups.length) return;
+  const rows = exportRows(set);
+  const withLink = rows.filter((r) => r.link).length;
+  const fmt0 = store.get("exportFmt", "links");
+  openDrawer(`Export links: ${set.label}`, `${rows.length} job${rows.length === 1 ? "" : "s"}${set.filtered ? " (with your current search and filters)" : ""}${withLink < rows.length ? ` · ${rows.length - withLink} without a link` : ""}`);
+  $("#dsteps").innerHTML = "";
+  $("#dbody").innerHTML = `<div class="exportfmt" role="radiogroup" aria-label="Format">
+      <label><input type="radio" name="fmt" value="links" ${fmt0 === "links" ? "checked" : ""}> Links only</label>
+      <label><input type="radio" name="fmt" value="list" ${fmt0 === "list" ? "checked" : ""}> Title, company and link</label>
+      <label><input type="radio" name="fmt" value="table" ${fmt0 === "table" ? "checked" : ""}> Table (pastes into a spreadsheet as columns)</label>
+    </div>
+    <label class="vh" for="exporttext">Exported links</label><textarea id="exporttext" readonly></textarea>
+    <p class="hint" style="color:var(--muted);font-size:13px;margin:0">Most fit first. A role posted in several places lists its other links in the table's last column.</p>`;
+  foot(`<span class="status" id="xstatus"></span>${downloads ? `<button class="btn" type="button" id="xcsv">Download CSV</button>` : ""}<button class="btn primary" type="button" id="xcopy">Copy</button>`);
+  const fmt = () => document.querySelector('input[name="fmt"]:checked').value;
+  const fill = () => { $("#exporttext").value = exportText(rows, fmt()); $("#xstatus").textContent = ""; };
+  document.querySelectorAll('input[name="fmt"]').forEach((r) => r.onchange = () => { store.set("exportFmt", fmt()); fill(); });
+  fill();
+  $("#xcopy").onclick = async () => {
+    const ta = $("#exporttext");
+    try { await navigator.clipboard.writeText(ta.value); $("#xstatus").textContent = "Copied."; }
+    catch { ta.focus(); ta.select(); $("#xstatus").textContent = "Selected. Press Ctrl+C (Cmd+C on a Mac) to copy."; }
+  };
+  const csvBtn = $("#xcsv");
+  if (csvBtn) csvBtn.onclick = async () => {
+    const name = `${set.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${today()}.csv`;
+    try { await downloads.save({ filename: name, data: toCsv(rows) }); $("#xstatus").textContent = "Saved."; }
+    catch (e) {
+      if (e && e.code === "declined") $("#xstatus").textContent = "Download cancelled.";
+      else if (e && e.code === "rate_limited") $("#xstatus").textContent = "A download prompt is already open.";
+      else { $("#xstatus").textContent = "Downloads aren't available here. Use Copy with the Table format instead."; csvBtn.remove(); }
+    }
+  };
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-export]");
+  if (b && !b.disabled) openExport(b.dataset.export);
+});
+
+// ---------------------------------------------------------------- loading
+function showBanner(id, html, cls = "") {
+  let el = document.getElementById("b-" + id);
+  if (!html) { el && el.remove(); return; }
+  if (!el) { el = document.createElement("div"); el.id = "b-" + id; $("#banners").appendChild(el); }
+  el.className = "banner " + cls;
+  el.innerHTML = html;
+}
+function watchRange(id, range, onValues, poll) {
+  return mcp.watchTool(CFG.sheets, "get_values", { spreadsheetId: CFG.sheetId, range }, (ev) => {
+    if (ev.type === "data") {
+      S.errors[id] = null;
+      showBanner("sheets", "");
+      onValues(unwrap(ev.result.payload ?? ev.result).values || []);
+      S.loaded[id] = true;
+      render();
+      onFirstJobs();
+    } else {
+      S.errors[id] = ev.error;
+      const authz = ["needs_reauth", "server_not_connected", "blocked_by_policy", "approval_required", "not_in_manifest", "selection_required"].includes(ev.error.code);
+      if (authz) { if (id === "jobs") S.jobs = []; S.loaded[id] = false; }
+      showBanner("sheets", `<p>${esc(errText(ev.error, CFG.sheets))}</p>${needsAllow(ev.error) ? `<button class="btn primary" type="button" id="allow">Allow access to my sheet</button>` : ""}`, authz ? "bad" : "");
+      const allow = $("#allow");
+      if (allow) allow.onclick = loadOnce;
+      render();
+    }
+  }, { cache: { staleTime: 60000, gcTime: 600000 }, refetchInterval: poll || undefined });
+}
+async function loadOnce() {
+  try {
+    const [jobs, net, log, companies] = await Promise.all([
+      call(CFG.sheets, "get_values", { spreadsheetId: CFG.sheetId, range: "Jobs!A1:Z5000" }),
+      call(CFG.sheets, "get_values", { spreadsheetId: CFG.sheetId, range: "Network!A1:F3000" }),
+      call(CFG.sheets, "get_values", { spreadsheetId: CFG.sheetId, range: "'Scan log'!A1:I2000" }),
+      call(CFG.sheets, "get_values", { spreadsheetId: CFG.sheetId, range: "Companies!A1:B3000" }).catch(() => ({ values: [] })),
+    ]);
+    S.jobs = mergeLocal(parseJobs(jobs.values)); S.network = parseNetwork(net.values); S.log = parseLog(log.values);
+    S.companies = parseCompanies(companies.values);
+    S.loaded = { jobs: true, network: true, log: true, companies: true };
+    showBanner("sheets", "");
+    fromHash();
+  } catch (e) {
+    showBanner("sheets", `<p>${esc(errText(e, CFG.sheets))}</p>`, "bad");
+  }
+}
+function parseCompanies(values) {
+  const [, ...rows] = values || [];
+  return rows.filter((r) => r[0]).map((r) => ({ name: String(r[0]).trim(), url: String(r[1] || "").trim() }));
+}
+function parseLog(values) {
+  const [, ...rows] = values || [];
+  return rows.filter((r) => r[0]).map((r) => ({ at: r[0], companies: r[1], failed: r[2] || "", read: r[3], newMatches: r[4], scored: r[5], added: r[6] }));
+}
+let unsub = [];
+function startWatches() {
+  unsub.forEach((u) => u());
+  unsub = [
+    watchRange("jobs", "Jobs!A1:Z5000", (v) => { S.jobs = mergeLocal(parseJobs(v)); }, 300000),
+    watchRange("network", "Network!A1:F3000", (v) => { S.network = parseNetwork(v); }),
+    watchRange("log", "'Scan log'!A1:I2000", (v) => { S.log = parseLog(v); }, 300000),
+    watchRange("companies", "Companies!A1:B3000", (v) => { S.companies = parseCompanies(v); }),
+  ];
+}
+// Edits made in this view show at once; for two minutes they win over a sheet read that hasn't
+// caught up yet (watches can replay a cached copy from before the write).
+const pending = new Map();
+function markPending(j, fields) {
+  const prev = pending.get(j.key);
+  pending.set(j.key, { fields: { ...(prev ? prev.fields : {}), ...fields }, at: Date.now(), job: j });
+}
+function mergeLocal(jobs) {
+  const now = Date.now();
+  for (const j of jobs) {
+    const p = pending.get(j.key);
+    if (!p) continue;
+    if (now - p.at > 120000 || Object.entries(p.fields).every(([f, v]) => j[f] === v)) { pending.delete(j.key); continue; }
+    Object.assign(j, p.fields);
+  }
+  for (const [key, p] of pending) {
+    if (now - p.at <= 120000 && !jobs.some((j) => j.key === key)) jobs.push(p.job);   // a logged application not echoed yet
+  }
+  return jobs;
+}
+// One write at a time per job, in the order they were made (so Undo can't land before the edit).
+const queues = new Map();
+function enqueue(key, fn) {
+  const next = (queues.get(key) || Promise.resolve()).catch(() => {}).then(fn);
+  queues.set(key, next);
+  return next;
+}
+
+// ---------------------------------------------------------------- Claude helpers
+async function ask(prompt, opts = {}) {
+  if (!sample) throw { code: "not_granted" };
+  if (sample.json) return sample.json(prompt, opts);
+  const { text } = await sample(prompt, opts);
+  const m = text.match(/[\[{][\s\S]*[\]}]/);
+  return JSON.parse(m ? m[0] : text);
+}
+const SAMPLE_ERR = {
+  not_granted: "This page isn't allowed to use Claude. Allow it when claude.ai asks, or check the page's permissions.",
+  sampling_disabled: "Claude isn't available on this account right now.",
+  rate_limited: "You've hit a usage limit. Wait a bit, then try again.",
+  session_expired: "Your claude.ai session expired. Sign in again, then try again.",
+  invalid_json: "Claude's answer came back in the wrong format. Try again.",
+  refused: "Claude declined this request. Try rewording your answers.",
+  cancelled: "Stopped.",
+};
+const sampleErr = (e) => SAMPLE_ERR[e && e.code] || "Couldn't reach Claude just now. Try again in a moment.";
+
+// ---------------------------------------------------------------- drawer
+let drawerCtl = null;
+function openDrawer(title, sub) {
+  $("#dtitle").textContent = title;
+  $("#dsub").textContent = sub;
+  document.body.classList.add("open");
+  $("#app").setAttribute("aria-hidden", "true");
+  setTimeout(() => $("#dclose").focus(), 0);
+}
+function closeDrawer() {
+  drawerCtl && drawerCtl.abort();
+  document.body.classList.remove("open");
+  $("#app").removeAttribute("aria-hidden");
+}
+$("#dclose").onclick = closeDrawer;
+$("#scrim").onclick = closeDrawer;
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.body.classList.contains("open")) closeDrawer(); });
+const setSteps = (names, at) => { $("#dsteps").innerHTML = names.map((n, i) => `<span class="${i < at ? "done" : i === at ? "on" : ""}">${i + 1}. ${esc(n)}</span>`).join(""); };
+const foot = (html) => { $("#dfoot").innerHTML = html; };
+
+// ---------------------------------------------------------------- referral asks
+function openReferral(g) {
+  const people = contactsFor(g.company);
+  const asked = new Map(g.asks.map((a) => [norm(a.name), a.date]));
+  openDrawer("Ask for a referral", `${g.title} · ${g.company}`);
+  setSteps(["Pick a contact", "Edit and send"], 0);
+  $("#dbody").innerHTML = `${g.asks.length ? `<div class="note">Already asked: ${g.asks.map((a) => `${esc(a.name)} on ${esc(fmtDate(a.date))}`).join("; ")}.</div>` : ""}
+    <p>Pick who to ask. Claude drafts a short LinkedIn message; you edit it and send it yourself. If you've already reached out some other way, log it so the dashboard can remind you to follow up.</p>
+    <div class="contacts">${people.map((p, i) => `<label><input type="radio" name="who" value="${i}" ${i === people.findIndex((x) => !asked.has(norm(x.name))) || (i === 0 && people.every((x) => asked.has(norm(x.name)))) ? "checked" : ""}><span><b>${esc(p.name)}</b>${p.position ? ` — ${esc(p.position)}` : ""}${asked.has(norm(p.name)) ? ` <span class="chip net">asked ${esc(fmtDate(asked.get(norm(p.name))))}</span>` : ""}<br><span class="hint" style="color:var(--muted);font-size:13px">Connected ${esc(p.since || "—")}${p.linkedinCompany && norm(p.linkedinCompany) !== norm(g.company) ? ` · at ${esc(p.linkedinCompany)}` : ""}</span></span></label>`).join("")}</div>
+    <div class="q"><label for="ctx">Anything Claude should know about how you know them? (optional)</label><textarea id="ctx" placeholder="For example: we worked together on the NetSuite rollout in 2025."></textarea></div>`;
+  foot(`<span class="status" id="rstatus"></span><button class="btn" type="button" id="logask">I already asked them</button><button class="btn net" type="button" id="draft">Draft the message</button>`);
+  const picked = () => people[+document.querySelector('input[name="who"]:checked').value];
+  $("#logask").onclick = () => { const p = picked(); logAsk(g, p.name); closeDrawer(); };
+  $("#draft").onclick = async () => {
+    const p = picked();
+    const ctx = $("#ctx").value.trim();
+    const j = g.lead;
+    drawerCtl = new AbortController();
+    $("#draft").disabled = true;
+    $("#rstatus").textContent = "Claude is drafting…";
+    const prompt = `Write a short LinkedIn message from Michael Perumal to ${p.name} (${p.position || "works"} at ${g.company}; connected ${p.since || "some time ago"}${p.linkedinCompany ? `; LinkedIn lists their company as ${p.linkedinCompany}` : ""}).
+Goal: ask whether they'd be open to referring him for the "${g.title}" role (${j.link || "posting link not available"}), or pointing him to the hiring manager.
+${ctx ? `How Michael knows them: ${ctx}` : "Michael didn't say how they know each other: keep it polite and low-pressure."}
+${asked.has(norm(p.name)) ? `He already asked ${p.name} about this role on ${asked.get(norm(p.name))} and hasn't heard back: make this a brief, friendly follow-up instead.` : ""}
+Why he fits, in one clause: ${j.why || j.lead || "his program and ERP delivery background"}.
+Under 90 words, warm and direct, no flattery or exclamation marks, make it easy to say no, sign off "Mike".
+Reply with only JSON: {"message":"..."}`;
+    try {
+      const out = await ask(prompt, { signal: drawerCtl.signal, cache: false });
+      setSteps(["Pick a contact", "Edit and send"], 1);
+      $("#dbody").innerHTML = `<div class="q"><label for="msg">Message to ${esc(p.name)}</label><textarea id="msg" style="min-height:180px">${esc(out.message || "")}</textarea></div>
+        ${p.url ? `<p><a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener">Open ${esc(p.name)}'s LinkedIn profile</a></p>` : ""}
+        <div class="note">Copy the message, open their profile, and send it from LinkedIn. Nothing is sent from this page. Once it's sent, press "I sent it" so the dashboard can remind you to follow up in ${CFG.referralFollowUpDays} days.</div>`;
+      foot(`<span class="status" id="rstatus"></span><button class="btn" type="button" id="redo">Pick someone else</button><button class="btn" type="button" id="copy">Copy message</button><button class="btn net" type="button" id="sent">I sent it</button>`);
+      $("#redo").onclick = () => openReferral(g);
+      $("#copy").onclick = async () => { try { await navigator.clipboard.writeText($("#msg").value); $("#rstatus").textContent = "Copied."; } catch { $("#msg").select(); $("#rstatus").textContent = "Press Ctrl+C (Cmd+C on a Mac) to copy."; } };
+      $("#sent").onclick = () => { logAsk(g, p.name); closeDrawer(); };
+    } catch (e) {
+      $("#draft").disabled = false;
+      $("#rstatus").textContent = sampleErr(e);
+    }
+  };
+}
+function logAsk(g, name) {
+  const j = g.lead;
+  const entries = parseAsks(j.referral).filter((a) => !(norm(a.name) === norm(name) && a.date === today()));
+  entries.push({ name, date: today() });
+  saveCell(j, "referral", entries.map((a) => `${a.name} (${a.date})`).join("; "), `Logged: asked ${name}`);
+}
+
+// ---------------------------------------------------------------- start
+$("#logbtn").onclick = focusLogForm;
+$("#refresh").onclick = async () => {
+  if (!mcp) return;
+  try { await mcp.invalidate(CFG.sheets); } catch {}
+  loadOnce();
+};
+render();
+(async () => {
+  if (!window.claude || !window.claude.use) {
+    showBanner("runtime", `<p>Open this page on claude.ai while signed in: it reads your Google Sheet through your Google Sheets connector.</p>`, "bad");
+    return;
+  }
+  [mcp, sample, downloads] = await Promise.all([window.claude.use("mcp"), window.claude.use("sample"), window.claude.use("downloads").catch(() => null)]);
+  if (!mcp) {
+    showBanner("runtime", `<p>This view can't reach your connectors. Open the page on claude.ai while signed in, with Google Sheets connected.</p>`, "bad");
+    return;
+  }
+  startWatches();
+  fromHash();
+})();
+</script>
+</body>
+</html>

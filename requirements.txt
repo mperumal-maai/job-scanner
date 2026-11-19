@@ -1,0 +1,3 @@
+requests>=2.31
+beautifulsoup4>=4.12  # reads careers sites that only publish HTML
+cryptography>=42  # only used when the sheet is read with a Google service account
