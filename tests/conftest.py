@@ -102,7 +102,15 @@ class FakeSheets:
             tab, _, cell = item["range"].partition("!")
             m = re.fullmatch(r"([A-Z]+)(\d+)", cell)
             row, col = int(m.group(2)) - 1, self._col(m.group(1))
-            target = self.tabs[tab.strip("'")][row]
+            rows = self.tabs[tab.strip("'")]
+            if row >= len(rows):                  # writing new rows below the table (new jobs)
+                if self.fail_appends:
+                    return FakeResponse(503, "backend error", "batchUpdate")
+                assert row == len(rows), "new rows must start right below the last filled row"
+                self.appends.append((tab.strip("'"), "batchUpdate?valueInputOption=" + body.get("valueInputOption", ""), item["values"]))
+                rows.extend([list(v) for v in item["values"]])
+                continue
+            target = rows[row]
             while len(target) <= col:
                 target.append("")
             target[col] = item["values"][0][0]
