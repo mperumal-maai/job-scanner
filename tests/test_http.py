@@ -10,23 +10,39 @@ class Busy(FakeResponse):
         self.headers = {"Retry-After": retry_after} if retry_after else {}
 
 
+import pytest
+
+
+@pytest.fixture(autouse=True)
+def fresh_state():
+    http._refused.clear()
+    yield
+    http._refused.clear()
+
+
 def test_429_waits_and_retries_then_succeeds(fake_http, monkeypatch):
     waits = []
     monkeypatch.setattr(http.time, "sleep", lambda s: waits.append(s))
     answers = iter([Busy("u", "7"), Busy("u"), {"ok": True}])
     fake_http.routes.insert(0, ("example.com/busy", lambda m, u, p, b: next(answers)))
     assert http.get_json("https://example.com/busy") == {"ok": True}
-    assert waits[:2] == [7.0, 10.0]          # Retry-After first, then 5 s doubled for the 2nd try
+    assert waits[:2] == [7.0, 15.0]          # the site's Retry-After first, then 15 s
 
 
-def test_429_gives_up_after_several_tries(fake_http):
-    fake_http.routes.insert(0, ("example.com/always", lambda m, u, p, b: Busy(u)))
-    try:
-        http.get_json("https://example.com/always")
-        raise AssertionError("expected HttpError")
-    except http.HttpError as e:
-        assert e.status == 429
-    assert len([c for c in fake_http.calls if "always" in c["url"]]) == 1 + http.RATE_LIMIT_RETRIES
+def test_a_site_that_keeps_refusing_is_skipped_for_the_rest_of_the_run(fake_http):
+    fake_http.routes.insert(0, ("visa.wd5.myworkdayjobs.com", lambda m, u, p, b: Busy(u)))
+    fake_http.routes.insert(0, ("cisco.wd5.myworkdayjobs.com", {"total": 3}))
+    with pytest.raises(http.HttpError) as e:
+        http.post_json("https://visa.wd5.myworkdayjobs.com/wday/cxs/visa/Visa/jobs", {})
+    assert e.value.status == 429
+    tries = len([c for c in fake_http.calls if "visa." in c["url"]])
+    assert tries == 1 + http.RATE_LIMIT_RETRIES
+    # later requests to the same site fail at once, without asking it again
+    with pytest.raises(http.HttpError):
+        http.get_json("https://visa.wd5.myworkdayjobs.com/wday/cxs/visa/Visa/job/x")
+    assert len([c for c in fake_http.calls if "visa." in c["url"]]) == tries
+    # other Workday sites carry on
+    assert http.post_json("https://cisco.wd5.myworkdayjobs.com/wday/cxs/cisco/Cisco/jobs", {}) == {"total": 3}
 
 
 def test_workday_requests_share_one_slow_lane(fake_http, monkeypatch):
