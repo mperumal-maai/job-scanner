@@ -27,10 +27,10 @@ class HttpError(Exception):
 
 class _Lane:
     """Requests to one group of hosts, one at a time with a gap between them. When a host answers
-    "too many requests" (HTTP 429) the gap doubles; each answer that gets through shrinks it a
-    little, back toward the starting gap."""
+    "too many requests" (HTTP 429) the gap doubles, up to max_gap; each answer that gets through
+    shrinks it a little, back toward the starting gap."""
 
-    def __init__(self, gap: float, max_gap: float = 4.0):
+    def __init__(self, gap: float, max_gap: float = 1.5):
         self.base_gap = self.gap = gap
         self.max_gap = max_gap
         self.lock = threading.Lock()
@@ -57,7 +57,10 @@ class _Lane:
 LANES: list[tuple[re.Pattern, _Lane]] = [
     (re.compile(r"(^|\.)myworkday(jobs|site)\.com$"), _Lane(0.5)),
 ]
-RATE_LIMIT_RETRIES = 5        # extra tries after a 429, waiting longer each time
+RATE_LIMIT_RETRIES = 2        # extra tries after a 429 (waits of about 5 s, then 15 s)
+GIVE_UP_MINUTES = 30          # a host that still says 429 after those tries is skipped this long
+_refused: dict[str, float] = {}
+_refused_lock = threading.Lock()
 
 
 def _lane_for(url: str) -> _Lane | None:
@@ -66,16 +69,38 @@ def _lane_for(url: str) -> _Lane | None:
 
 
 def _retry_after(resp, attempt: int) -> float:
-    """How long to wait after a 429: the site's Retry-After when it gives one, else 5, 10, 20… s."""
+    """How long to wait after a 429: the site's Retry-After when it gives one (up to 30 s),
+    else 5 s, then 15 s."""
     value = str((getattr(resp, "headers", None) or {}).get("Retry-After") or "").strip()
     if value.isdigit():
-        return min(float(value), 60.0)
-    return min(5.0 * (2 ** attempt), 60.0)
+        return min(float(value), 30.0)
+    return 5.0 * (3 ** attempt)
+
+
+def _host(url: str) -> str:
+    return (urlparse(url).hostname or "").lower()
+
+
+def _skipping(host: str) -> bool:
+    with _refused_lock:
+        until = _refused.get(host)
+        if until and time.monotonic() < until:
+            return True
+        _refused.pop(host, None)
+        return False
+
+
+def _give_up_on(host: str) -> None:
+    with _refused_lock:
+        _refused[host] = time.monotonic() + GIVE_UP_MINUTES * 60
 
 
 def _request(method: str, url: str, *, params=None, json_body=None, headers=None,
              timeout: int = 25, retries: int = 2):
     lane = _lane_for(url)
+    host = _host(url)
+    if _skipping(host):                 # this site refused repeatedly a moment ago: don't queue behind it
+        raise HttpError(429, url, "skipped: the site kept refusing requests earlier in this run")
     last_exc = None
     attempt = 0
     while True:
@@ -84,12 +109,14 @@ def _request(method: str, url: str, *, params=None, json_body=None, headers=None
         try:
             resp = session.request(method, url, params=params, json=json_body,
                                    headers=headers, timeout=timeout)
-            if resp.status_code == 429 and attempt < max(retries, RATE_LIMIT_RETRIES):
+            if resp.status_code == 429:
                 if lane:
                     lane.slow_down()
-                time.sleep(_retry_after(resp, attempt))
-                attempt += 1
-                continue
+                if attempt < RATE_LIMIT_RETRIES:
+                    time.sleep(_retry_after(resp, attempt))
+                    attempt += 1
+                    continue
+                _give_up_on(host)
             if resp.status_code in (500, 502, 503, 504, 529) and attempt < retries:
                 time.sleep(1.5 * (attempt + 1))
                 attempt += 1
