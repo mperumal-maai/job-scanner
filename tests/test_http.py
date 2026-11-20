@@ -62,3 +62,13 @@ def test_other_server_errors_still_retry_briefly(fake_http):
     answers = iter([FakeResponse(503, "down", "u"), {"ok": 1}])
     fake_http.routes.insert(0, ("example.com/flaky", lambda m, u, p, b: next(answers)))
     assert http.get_json("https://example.com/flaky") == {"ok": 1}
+
+
+def test_workday_give_up_is_per_company():
+    from jobscan import http
+    a = "https://wd1.myworkdayjobs.com/wday/cxs/accenture/AccentureCareers/jobs"
+    b = "https://wd1.myworkdayjobs.com/wday/cxs/cisco/Cisco_Careers/jobs"
+    http._give_up_on(http._site_key(a))
+    assert http._skipping(http._site_key(a))
+    assert not http._skipping(http._site_key(b))
+    assert http._site_key("https://api.lever.co/v0/postings/x") == "api.lever.co"
