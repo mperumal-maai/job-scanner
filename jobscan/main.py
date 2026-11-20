@@ -154,6 +154,9 @@ def run(mode: str = "run", only_company: str | None = None, limit_companies: int
     stats = RunStats(date=today, mode=mode, companies_total=sum(1 for c in companies if c.include))
     plans, stats.not_scanned, stats.via_discovery = plan_feeds(companies, discovered, only_company)
     log(f"Reading {len(plans)} job feeds ({len(stats.not_scanned)} companies have no readable feed yet)")
+    from .sources import workday as _wd
+    if os.path.exists(path("data", "seen.json")):       # after the first run, only recent Workday postings
+        _wd.RECENT_DAYS = int(cfg.get("workday_recent_days", 7))
     jobs, complete_feeds = collect(plans, cfg, stats)
     stats.postings_seen = len(jobs)
 
@@ -329,9 +332,13 @@ def run_with_second_pass(plans, fn, is_rate_limited, cfg: dict) -> list:
         from . import http as _http
         with _http._refused_lock:
             _http._refused.clear()
-        for i in retry:
-            results[i] = fn(plans[i])
-            time.sleep(float(cfg.get("rate_limit_gap", 2)))
+        saved, _http.RATE_LIMIT_RETRIES = _http.RATE_LIMIT_RETRIES, 0   # one try each: no long waits
+        try:
+            for i in retry:
+                results[i] = fn(plans[i])
+                time.sleep(float(cfg.get("rate_limit_gap", 2)))
+        finally:
+            _http.RATE_LIMIT_RETRIES = saved
     return results
 
 
