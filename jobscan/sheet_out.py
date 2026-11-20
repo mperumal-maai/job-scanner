@@ -94,7 +94,12 @@ def publish_jobs(sheet_id: str, info: dict, results: list[Result], today: str, m
     have = existing_keys(sheet_id, info)
     keep = [r for r in results if r.score.fit >= min_fit and not r.score.dealbreaker and r.job.key not in have]
     keep.sort(key=lambda r: -r.score.fit)
-    sheet.append_rows(sheet_id, f"{JOBS_TAB}!A1", [job_row(r, today) for r in keep], info)
+    # Write below the last filled row rather than "append": with a filter on the tab, Sheets'
+    # append can insert above the header row, which breaks the dashboard.
+    filled = len(sheet.get_values(sheet_id, f"{JOBS_TAB}!A:A", info) or [])
+    rows = [job_row(r, today) for r in keep]
+    if rows:
+        sheet.batch_update(sheet_id, [{"range": f"{JOBS_TAB}!A{max(filled, 1) + 1}", "values": rows}], info)
     return len(keep)
 
 
