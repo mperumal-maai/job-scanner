@@ -72,3 +72,14 @@ def test_workday_give_up_is_per_company():
     assert http._skipping(http._site_key(a))
     assert not http._skipping(http._site_key(b))
     assert http._site_key("https://api.lever.co/v0/postings/x") == "api.lever.co"
+
+
+def test_second_pass_retries_only_rate_limited():
+    from jobscan import main
+    tries = {"a": 0, "b": 0}
+    def fn(name):
+        tries[name] += 1
+        return (name, "429" if name == "a" and tries[name] == 1 else "")
+    out = main.run_with_second_pass(["a", "b"], fn, lambda r: r[1] == "429",
+                                    {"rate_limit_pause": 0, "rate_limit_gap": 0, "fetch_workers": 2})
+    assert out == [("a", ""), ("b", "")] and tries == {"a": 2, "b": 1}
