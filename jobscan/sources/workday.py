@@ -13,6 +13,21 @@ MAX_JOBS = 2000           # newest postings read per site; huge employers (retai
 # Workday's keyword search matches descriptions as well as titles (at Visa, "program manager" matched
 # 554 of 888 postings), so the scanner reads the whole board newest-first and filters titles itself.
 LOCALE = re.compile(r"^[a-z]{2}-[A-Z]{2}$")
+# After the first run, stop paging once postings are older than this many days. Workday limits how
+# often one machine may ask across all its companies, and reading 2,000 postings at a big employer
+# every day (100 requests each) is what used it up. None = read the whole board (first run, feeds).
+RECENT_DAYS: int | None = None
+_AGE = re.compile(r"(\d+)\+?\s*day", re.I)
+
+
+def _age_days(posted: str) -> int:
+    t = (posted or "").lower()
+    if "today" in t:
+        return 0
+    if "yesterday" in t:
+        return 1
+    m = _AGE.search(t)
+    return int(m.group(1)) if m else 0
 
 
 def parse_board(url: str) -> dict | None:
@@ -50,7 +65,9 @@ def _public_base(b: dict) -> str:
 
 def list_jobs(company: str, b: dict, keywords=None) -> list[Job]:
     """Read postings newest-first. `keywords` is accepted for a uniform interface but not used."""
+    from ..models import JobList
     found: dict[str, Job] = {}
+    stopped_early = False
     offset, total = 0, None
     while offset < MAX_JOBS:
         data = http.post_json(f"{_cxs(b)}/jobs", {
@@ -74,7 +91,12 @@ def list_jobs(company: str, b: dict, keywords=None) -> list[Job]:
         offset += PAGE
         if not postings or offset >= total:
             break
-    return list(found.values())
+        if RECENT_DAYS is not None and all(_age_days(p.get("postedOn") or "") > RECENT_DAYS for p in postings):
+            stopped_early = True          # the rest are older; yesterday's run already saw them
+            break
+    out = JobList(found.values())
+    out.truncated = stopped_early or offset >= MAX_JOBS
+    return out
 
 
 def fetch_details(job: Job) -> None:
