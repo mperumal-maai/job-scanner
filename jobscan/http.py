@@ -81,6 +81,18 @@ def _host(url: str) -> str:
     return (urlparse(url).hostname or "").lower()
 
 
+def _site_key(url: str) -> str:
+    """What a give-up applies to. Workday shares a few hosts across thousands of companies,
+    so one company's refusals must not skip the others on the same host: key by tenant."""
+    u = urlparse(url)
+    host = (u.hostname or "").lower()
+    if "myworkday" in host:
+        parts = [x for x in u.path.split("/") if x]
+        tenant = parts[2] if len(parts) > 2 and parts[:2] == ["wday", "cxs"] else (parts[0] if parts else "")
+        return f"{host}/{tenant.lower()}"
+    return host
+
+
 def _skipping(host: str) -> bool:
     with _refused_lock:
         until = _refused.get(host)
@@ -98,7 +110,7 @@ def _give_up_on(host: str) -> None:
 def _request(method: str, url: str, *, params=None, json_body=None, headers=None,
              timeout: int = 25, retries: int = 2):
     lane = _lane_for(url)
-    host = _host(url)
+    host = _site_key(url)
     if _skipping(host):                 # this site refused repeatedly a moment ago: don't queue behind it
         raise HttpError(429, url, "skipped: the site kept refusing requests earlier in this run")
     last_exc = None
