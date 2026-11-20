@@ -83,3 +83,21 @@ def test_second_pass_retries_only_rate_limited():
     out = main.run_with_second_pass(["a", "b"], fn, lambda r: r[1] == "429",
                                     {"rate_limit_pause": 0, "rate_limit_gap": 0, "fetch_workers": 2})
     assert out == [("a", ""), ("b", "")] and tries == {"a": 2, "b": 1}
+
+
+def test_workday_stops_at_old_postings(monkeypatch):
+    from jobscan.sources import workday
+    pages = []
+    def fake_post(url, body):
+        pages.append(body["offset"])
+        age = "Posted Today" if body["offset"] == 0 else "Posted 30+ Days Ago"
+        return {"total": 200, "jobPostings": [{"externalPath": f"/job/x_{body['offset'] + i}", "title": "PM",
+                                               "postedOn": age} for i in range(20)]}
+    monkeypatch.setattr(workday.http, "post_json", fake_post)
+    b = workday.parse_board("https://acme.wd1.myworkdayjobs.com/Careers")
+    monkeypatch.setattr(workday, "RECENT_DAYS", 7)
+    out = workday.list_jobs("Acme", b)
+    assert pages == [0, 20] and out.truncated          # stopped after the first all-old page
+    pages.clear(); monkeypatch.setattr(workday, "RECENT_DAYS", None)
+    out = workday.list_jobs("Acme", b)
+    assert len(pages) == 10 and not out.truncated      # first run reads the whole board
