@@ -115,8 +115,8 @@ def collect(plans, cfg: dict, stats: RunStats) -> tuple[list[Job], set[str]]:
             return c, [], exc
 
     all_jobs: dict[str, Job] = {}
-    with ThreadPoolExecutor(max_workers=int(cfg.get("fetch_workers", 8))) as pool:
-        for c, jobs, err in pool.map(fetch, plans):
+    for c, jobs, err in run_with_second_pass(plans, fetch, lambda r: _rate_limited(r[2]), cfg):
+        if True:
             if err is not None:
                 stats.feed_errors.append((c.name, short_error(err)))
                 log(f"  ! {c.name}: {short_error(err)}")
@@ -310,6 +310,31 @@ def run_discover(limit: int | None = None, cfg: dict | None = None) -> int:
     return 0
 
 
+
+def _rate_limited(err) -> bool:
+    return err is not None and ("429" in str(getattr(err, "status", "")) or "HTTP 429" in str(err))
+
+
+def run_with_second_pass(plans, fn, is_rate_limited, cfg: dict) -> list:
+    """Run fn over plans in parallel, then retry the ones a site refused with HTTP 429: after a
+    pause, one at a time and slowly. Workday limits how fast one machine may ask across all its
+    companies, so the refusals land on different companies each run; a slow second pass gets most."""
+    with ThreadPoolExecutor(max_workers=int(cfg.get("fetch_workers", 8))) as pool:
+        results = list(pool.map(fn, plans))
+    retry = [i for i, r in enumerate(results) if is_rate_limited(r)]
+    if retry:
+        pause = float(cfg.get("rate_limit_pause", 60))
+        log(f"{len(retry)} feed(s) refused with HTTP 429; trying them again one at a time in {pause:.0f}s.")
+        time.sleep(pause)
+        from . import http as _http
+        with _http._refused_lock:
+            _http._refused.clear()
+        for i in retry:
+            results[i] = fn(plans[i])
+            time.sleep(float(cfg.get("rate_limit_gap", 2)))
+    return results
+
+
 def run_feeds(limit: int | None = None, only: str | None = None, cfg: dict | None = None) -> int:
     """Check every feed responds and print how many jobs it has. Nothing is scored or saved."""
     cfg = cfg or load_config()
@@ -327,8 +352,8 @@ def run_feeds(limit: int | None = None, only: str | None = None, cfg: dict | Non
             return c.name, feed.system, "-", short_error(exc)
 
     ok = 0
-    with ThreadPoolExecutor(max_workers=int(cfg.get("fetch_workers", 8))) as pool:
-        for name, system, n, err in pool.map(check, plans):
+    for name, system, n, err in run_with_second_pass(plans, check, lambda r: "HTTP 429" in r[3], cfg):
+        if True:
             ok += not err
             print(f"{'OK ' if not err else 'ERR'}  {name:40.40}  {system:24}  {n:>6}  {err}")
     print(f"\n{ok} of {len(plans)} feeds responded. {len(not_scanned)} included companies have no readable feed yet.")
