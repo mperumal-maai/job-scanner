@@ -1,33 +1,36 @@
-# Job scan 2026-11-29: 0 strong, 2 good
+# Job scan 2026-11-30: 0 strong, 4 good
 
 ## Good matches (6–7)
 
-### [Principal Technical Program Manager, Ad Measurements Science](https://www.amazon.jobs/en/jobs/10459552/principal-technical-program-manager-ad-measurements-science) — Amazon
-**Fit 6/10** · Austin, Texas, USA; New York, New York, USA; Denver, Colorado, USA · Unknown · $177,000–$263,400
-- Why: Your Claude-based AI automation work and your experience briefing executives and coordinating multi-team programs match this role's AI initiatives and senior stakeholder work. Your ERP and billing background is adjacent to ad measurement rather than a direct match.
-- Gaps: The posting asks for 7+ years of software development experience and experience with ad serving, distributed systems, and ad tech, which your resume does not show. Your work is in finance systems and ERP, not advertising or large-scale production systems.
-- Lead with: Lead with your AI automation work (Claude agents that cut month-end work from 16 hours to 20 minutes) and your record of running executive-facing programs across many stakeholders, then address the ad tech gap directly.
+### [Senior Technical Program Manager, Security Program Operations](https://coreweave.com/careers/job?4730704006&board=coreweave&gh_jid=4730704006) — CoreWeave
+**Fit 6/10** · New York, NY · Unknown · $157,000–$210,000
+- Why: Your PMO-style coordination, operating cadence and executive briefings, Jira dashboards and automation, and Apps Script and Claude workflows match the core of this role. Your C-suite reporting experience also fits the status-reporting work.
+- Gaps: The role is mainly security-focused, and your resume shows only SOX and GAAP compliance exposure, not vulnerability management, incident response, or risk registers. The posted base range ($157K to $210K) also sits partly below your $180K floor, and the role is explicitly about Jira standards and cadence, which is more operations-heavy than your ERP delivery work.
+- Lead with: Lead with your Jira automation and dashboard work, your Claude-based reporting workflows, and your experience running monthly and quarterly governance for executives, then address the security background directly.
 
-### [Technical Program Manager, Model Delivery](https://jobs.ashbyhq.com/cohere/d24de9b2-35b6-456a-843e-a9e01d2facf2) — Cohere
-**Fit 6/10** · Toronto; Canada; United States; New York; Montreal · Remote · $155,000–$250,000
-- Why: Your release management, cross-functional program ownership, executive status communication, and hands-on Claude agent automation line up with the job's core: taking models from candidate to general availability on a monthly cadence. Your SOX and GAAP compliance work also maps to the regulatory checkpoints they describe.
-- Gaps: The posting expects working knowledge of model serving and deployment (GPU sizing, Kubernetes/Helm, image signing, quantization) and familiarity with the ML lifecycle, evaluations, and EU AI Act obligations. Your background is ERP and finance systems rather than AI model infrastructure.
-- Lead with: Lead with your record of running monthly release trains, UAT, and go/no-go gates across many stakeholders, and your Claude agent work in production, then address the model-serving gap directly by showing how you would learn the stack and who you would rely on for technical calls.
+### [Program Manager, Regulatory Reporting](https://careers.withwaymo.com/jobs?gh_jid=7977441) — Waymo
+**Fit 6/10** · Mountain View, CA, United States; Remote, United States · Remote · $190,000–$234,000
+- Why: Your experience running complex multi-vendor programs, reporting to executives, managing people, and building Claude-based automations maps well to the core of this role. Your SOX/GAAP and compliance-review work from GroupM and the Water Board also gives you some relevant regulatory exposure.
+- Gaps: The role is in autonomous driving operations, and your background is finance systems and utilities, so you have no A/V or safety-reporting domain experience. The posting also asks for direct regulatory compliance and vehicle qualification experience, plus ML lifecycle depth, which your resume doesn't show.
+- Lead with: Lead with your multi-vendor program leadership, executive briefings, and AI automation work, and frame your SOX/GAAP and regulatory review experience as the bridge to operationalizing reporting requirements.
 
-## Near misses (good fit, but one of your rules ruled them out)
+### [Principal Technical Program Manager](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210807987) — JPMorgan Chase
+**Fit 6/10** · Jersey City, NJ, United States · Unknown · Pay not listed
+- Why: Your program delivery across vendors, budgets, and executive briefings matches the core of this role, and your 12+ years clears the 7-year requirement. The posting is for infrastructure platforms rather than the ERP and finance systems where you're strongest, so the overlap is in the management work more than the technology.
+- Gaps: The posting asks for infrastructure and platform technical fluency, which your resume doesn't show directly (no cloud, networking, or infrastructure-platform projects are listed). Work mode and pay aren't stated.
+- Lead with: Lead with your $50M Dynamics 365 program, the 45-person organization you ran, and your vendor and C-suite coordination, then connect your technical problem-solving to platform and infrastructure delivery.
 
-### [Staff Technical Program Manager](https://jobs.ashbyhq.com/suno/36613609-2dbd-42d9-8433-60601145d991) — Suno
-**Fit 6/10** · Boston; NYC · Onsite · $230,000–$300,000
-- Skipped because: Fully onsite (you asked for hybrid NYC or remote US)
-- Why: You bring 20 years of cross-functional program delivery, executive briefings, and vendor coordination, plus production AI automation with Claude agents, which matches the coordination and hands-on technical side of this role. The role itself is engineering-focused TPM work on consumer AI music launches, a different domain from your ERP and finance systems.
-- Gaps: The posting asks for model or ML launch coordination and engineering-side TPM experience at a consumer or high-scale tech company, which your background doesn't show. Your coding work is mostly scripting and automation (Apps Script, SQL), so you'd need to show more software engineering fluency.
-- Lead with: Lead with your record of running large cross-functional programs and building AI automations in production, and frame your ERP and billing delivery as high-stakes, multi-team launch management. Be ready to explain how you'd build the TPM function from scratch and how you measure program success.
+### [Lead Technical Program Manager](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210807991) — JPMorgan Chase
+**Fit 6/10** · Jersey City, NJ, United States · Unknown · Pay not listed
+- Why: Your PMP and years of multi-team program delivery with budgets, vendors, and executive briefings map well to a Lead TPM role, and your Claude-based planning and reporting automations match the AI-assisted governance the posting asks for.
+- Gaps: The role is in Infra Platforms, so it leans toward infrastructure and engineering delivery rather than ERP or finance systems. The posting also asks for technical program management experience in a large organization, and your background is finance-systems focused, so you'd need to show comparable infrastructure or platform work.
+- Lead with: Lead with your $50M Dynamics 365 program, the 45-person team and budget ownership, and your production AI automations, framed as platform-scale delivery with validation and human review built in.
 
 ## Run summary
 
-- Companies scanned: 248 of 732 (6 through feeds found by discovery)
-- Postings read: 73,130; title matches: 3,582; new since last run: 74; scored: 5
-- Claude usage: 132 Claude calls, 638,349 input tokens (354,816 from cache), 92,275 output tokens, 62 failed
-- Feeds that failed today: Accenture (HTTP 429), Adobe (HTTP 429), Agilent Technologies (HTTP 429), AT&T (HTTP 429), Bank of America (HTTP 429), Boeing (HTTP 429), Broadcom (HTTP 429), Cedar (HTTP 404), Cisco (HTTP 429), CoverMyMeds (HTTP 429), CrowdStrike (HTTP 429), CVS Health (HTTP 429), Deloitte (HTTP 406), eBay (HTTP 429), General Motors (HTTP 429), Hewlett Packard Enterprise (HTTP 429), HP Inc. (HTTP 429), Intel (HTTP 429), Mastercard (HTTP 429), Northrop Grumman (HTTP 429), Nvidia (HTTP 429), Palo Alto Networks (HTTP 429), PwC (HTTP 429), Reinsurance Group of America (HTTP 429), SailPoint Technologies (HTTP 429) and 9 more
-- Postings that couldn't be scored (retried tomorrow): 62
+- Companies scanned: 254 of 732 (6 through feeds found by discovery)
+- Postings read: 72,956; title matches: 3,558; new since last run: 80; scored: 5
+- Claude usage: 123 Claude calls, 594,867 input tokens (329,868 from cache), 85,908 output tokens, 57 failed
+- Feeds that failed today: Accenture (HTTP 429), Bank of America (HTTP 429), Boeing (HTTP 429), Broadcom (HTTP 429), Cedar (HTTP 404), CoverMyMeds (HTTP 429), CrowdStrike (HTTP 429), CVS Health (HTTP 429), Deloitte (HTTP 406), eBay (HTTP 429), Federal Reserve Bank of New York (HTTP 429), Hewlett Packard Enterprise (HTTP 429), HP Inc. (HTTP 429), Intel (HTTP 429), Mastercard (HTTP 429), Northrop Grumman (HTTP 429), Nvidia (HTTP 429), Palo Alto Networks (HTTP 429), PayPal (HTTP 429), PwC (HTTP 429), Salesforce (HTTP 429), Tesla (HTTP 403), The Home Depot (HTTP 429), Thermo Fisher Scientific (HTTP 429), Verizon (HTTP 429) and 3 more
+- Postings that couldn't be scored (retried tomorrow): 57
 - Not scanned (no readable job feed yet): 450 companies — see the discovery report for the list
