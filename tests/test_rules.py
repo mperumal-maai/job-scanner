@@ -55,7 +55,8 @@ def test_location_filter():
 
     assert v("New York, NY") == "keep"
     assert v("Melville, NY") == "keep"
-    assert v("Jersey City, NJ") == "keep"
+    assert v("Jersey City, NJ") == "reject"                    # west of NYC: too far from Long Island
+    assert v("Jersey City, NJ; Remote") == "keep"              # remote with a Jersey City office is fine
     assert v("Chicago, IL") == "reject"
     assert v("Remote - US") == "keep"
     assert v("Remote - Indiana") == "keep"          # 'india' must not match Indiana
