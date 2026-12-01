@@ -47,9 +47,6 @@
     "bronx",
     "staten island",
     "long island",
-    "jersey city",
-    "hoboken",
-    "newark",
     "stamford",
     "white plains",
     "westchester",
@@ -69,13 +66,7 @@
     "tarrytown",
     "rye brook",
     "harrison, ny",
-    "valhalla",
-    "iselin",
-    "parsippany",
-    "morristown",
-    "short hills",
-    "secaucus",
-    "weehawken"
+    "valhalla"
   ],
   "non_us_terms": [
     "canada",
