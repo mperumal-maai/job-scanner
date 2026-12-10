@@ -1133,6 +1133,17 @@
    "system": "",
    "url": ""
   },
+  "CoStar Group": {
+   "checked": "2026-12-10",
+   "company": "CoStar Group",
+   "confidence": "low",
+   "jobs": 9,
+   "method": "name guess",
+   "note": "Board name: Co\u2013Star",
+   "source_url": "https://www.costargroup.com/careers",
+   "system": "Greenhouse",
+   "url": "https://job-boards.greenhouse.io/costar"
+  },
   "Cohesity": {
    "checked": "2026-11-22",
    "company": "Cohesity",
@@ -3432,6 +3443,17 @@
    "system": "",
    "url": ""
   },
+  "Rain": {
+   "checked": "2026-12-10",
+   "company": "Rain",
+   "confidence": "low",
+   "jobs": 46,
+   "method": "name guess",
+   "note": "Board found by guessing its name; open it to confirm it's the right company",
+   "source_url": "",
+   "system": "Ashby",
+   "url": "https://jobs.ashbyhq.com/rain"
+  },
   "Ralph Lauren": {
    "checked": "2026-11-22",
    "company": "Ralph Lauren",
@@ -4168,6 +4190,17 @@
    "source_url": "",
    "system": "",
    "url": ""
+  },
+  "Tenex": {
+   "checked": "2026-12-10",
+   "company": "Tenex",
+   "confidence": "low",
+   "jobs": 44,
+   "method": "name guess",
+   "note": "Board found by guessing its name; open it to confirm it's the right company",
+   "source_url": "",
+   "system": "Ashby",
+   "url": "https://jobs.ashbyhq.com/tenex"
   },
   "Textron Systems": {
    "checked": "2026-11-22",
