@@ -1,38 +1,46 @@
-# Job scan 2026-12-09: 1 strong, 3 good
-
-## Strong matches (8+)
-
-### [GTM Program Manager, Pricing & Product Changes](https://stripe.com/jobs/search?gh_jid=8397979) — Stripe
-**Fit 8/10** · Remote US · Remote · Pay not listed
-- Why: You have 12+ years of cross-functional program delivery, including billing and revenue systems (NYC DEP D365 billing, Water Board revenue operations) and recurring process improvement with measurable defect and workload reductions. Your AI automation work with Claude agents and Workato maps to the tooling-and-agents improvement this role asks for.
-- Gaps: The role is fintech and payments, and you have no direct pricing, repricing, or customer-notice compliance experience. Coordinating legal review of customer notices and running default-on changes or deprecations at scale would be new territory.
-- Lead with: Lead with your billing-system program work and your record of making a recurring cross-functional cycle run with fewer handoffs and exceptions, then connect it to running Stripe's quarterly repricing calendar and automating its steps.
+# Job scan 2026-12-10: 0 strong, 3 good
 
 ## Good matches (6–7)
 
-### [Program Manager 4](https://careers.oracle.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/353208) — Oracle
-**Fit 7/10** · United States · Unknown · $91,000–$209,500
-- Why: Your Claude agent automations, NetSuite and Dynamics 365 program delivery, vendor coordination, and executive reporting line up closely with this role's cross-functional AI program leadership and governance duties. Your budget ownership and multi-team coordination match the scope of managing AI programs end to end.
-- Gaps: The posting centers on enterprise AI strategy, responsible AI, and AI product adoption, while your AI work is hands-on automation inside finance operations. The required qualifications were cut off, so any minimum years or degree requirements are unknown.
-- Lead with: Lead with your Claude-based finance automations and the $50M Dynamics 365 program, framing them as proof you can take AI from pilot to production with human oversight, governance, and measurable outcomes.
+### [Technical Program Manager 6 - Commerce Engineering](https://explore.jobs.netflix.net/careers/job/790319955827) — Netflix
+**Fit 7/10** · Remote, United States · Remote · $420,000–$630,000
+- Why: Your billing and revenue-platform work, including the 900,000-account D365 billing migration and the Workday and Vertex finance programs, maps closely to Netflix's commerce and billing systems. Your AI-driven automation of status reporting and Google Apps Script work also matches the role's push to build agent workflows for program management.
+- Gaps: The posting asks for deep engineering-organization TPM experience with distributed systems, APIs and data pipelines, and your background is mostly enterprise and government implementations rather than software product engineering. Netflix's consumer-scale A/B testing and the 8+ year TPM requirement at this level may also be stretches.
+- Lead with: Lead with your billing and revenue-system programs at scale (900,000 accounts, the $50M D365 implementation) and your concrete AI automations for reporting and dependency tracking, then show how you've managed multi-vendor, multi-team technical delivery.
 
-### [Program Manager, Commercial Solutions](https://stripe.com/jobs/search?gh_jid=8224617) — Stripe
-**Fit 6/10** · Remote/Hybrid · Hybrid · Pay not listed
-- Why: Your work coordinating launch readiness for about 40 revenue product initiatives across Finance, Product and Engineering, plus billing and tax programs and executive reporting, matches the cross-functional program core of this role. Your Finance and Legal stakeholder work also transfers well.
-- Gaps: The posting asks for 10+ years in commercial pricing, deal management, or sales-motion programs, and your background is mainly internal technology and finance systems, not custom pricing or deal desk work. Payments industry experience and a PgMP or PMP would be preferred, and you have the PMP.
-- Lead with: Lead with your revenue program launch readiness and cross-functional governance work, showing how you aligned Finance, Legal and Product on billing and tax changes, and frame it as a transfer into commercial constructs and deal support.
+### [Staff Strategic Operations Program Manager - GTM](https://job-boards.greenhouse.io/mercury/jobs/6238497004) — Mercury
+**Fit 6/10** · San Francisco, CA, New York, NY, Portland, OR, or Remote within Canada or United States · Unknown · $199,900–$249,900
+- Why: Your PMO and cross-functional program leadership, including coordinating four or more teams, vendor delivery, and executive reporting, maps well to a program that spans Growth Product, Marketing, Revenue, and GTM Data. Your Google Apps Script and Jira automation also speaks to the agentic-flow and automation part of the role.
+- Gaps: The role centers on GTM systems like Salesforce, Customer.io, Segment, and attribution, which don't appear on your resume. Your background is finance, ERP, and government billing rather than B2B SaaS or fintech go-to-market, and the posting asks for 7+ years in that setting.
+- Lead with: Lead with your record of running multi-team programs with clear RAID logs, decision logs, and executive reviews, then show your automation work with before-and-after results. Frame your billing and revenue-system experience as the closest analog to a shared customer data layer.
 
-### [Principal Technical Program Manager, R2L - Analytics & AI](https://www.amazon.jobs/en/jobs/10623543/principal-technical-program-manager-r2l-analytics-ai) — Amazon
-**Fit 6/10** · Bellevue, Washington, USA; New York, New York, USA · Unknown · $194,700–$263,400
-- Why: You have the cross-functional program leadership, executive briefing, and AI automation work this role calls for, including Claude-based workflows and a $50M Dynamics 365 program with vendor coordination. The New York location also matches your target market.
-- Gaps: This is a Principal-level role in supply chain and logistics analytics rather than finance systems. The posting asks for 10+ years working directly with engineering teams and 5+ years of software development, which your resume does not show as hands-on coding. It also asks for 8+ years of managing complex technology projects.
-- Lead with: Lead with your AI automation results (the Claude agents that cut month-end work from 16 hours to 20 minutes) and your record of running large cross-functional programs with senior stakeholders, then connect both to operating an analytics and AI roadmap across a supply chain.
+### [Implementation Specialist, Payroll](https://ats.rippling.com/rippling/jobs/03703dd5-42b1-413a-900e-bd964ed26e7b) — Rippling
+**Fit 6/10** · Remote (United States) · Remote · Pay not listed
+- Why: Your Workday payroll migration for about 1,000 employees, your Vertex tax work, and your ERP implementation experience overlap with the GL, tax and payroll setup this role centers on. Your customer-facing implementation and UAT background also matches the client-partner part of the job.
+- Gaps: The posting asks for 4+ years of hands-on payroll implementation and configuring payroll, GL, job codes and time policies inside a product. Your payroll exposure is mostly as a project manager, not as the person configuring payroll day to day.
+- Lead with: Lead with the Workday payroll migration and Vertex tax work, framing yourself as an implementation partner who has run payroll and GL cutovers end to end, and be ready to speak to your hands-on configuration depth.
+
+## Near misses (good fit, but one of your rules ruled them out)
+
+### [Technical Program Manager](https://apply.careers.microsoft.com/careers/job/1970393557114113) — Microsoft
+**Fit 6/10** · US · Onsite · $119,800–$234,700
+- Skipped because: Fully onsite (you asked for hybrid NYC or remote US)
+- Why: Your Dynamics 365 implementation work, multi-vendor program leadership, and executive reporting line up with the program side of this role. Your recent use of Claude agents for automation also fits the AI-in-workflow piece.
+- Gaps: The role asks for hands-on ABS technical depth (Microsoft 365 Copilot, agents, Power Platform) and application development or low-code experience, which your resume shows less of. It also centers on Customer Success services and telemetry-driven value cases, which are not in your background. The posting is onsite and the city is not specified, so confirm it is in the NYC metro.
+- Lead with: Lead with your two Dynamics 365 implementations and your Claude agent automation work, then frame your program delivery as the way you would turn ABS priorities into success services with clear measures.
+
+### [Technical Program Manager](https://apply.careers.microsoft.com/careers/job/1970393557051193) — Microsoft
+**Fit 6/10** · US · Onsite · $119,800–$234,700
+- Skipped because: Fully onsite (you asked for hybrid NYC or remote US)
+- Why: Your Dynamics 365 implementation work, multi-vendor program leadership, and executive reporting line up with the program side of this role. Your recent use of Claude agents for automation also fits the AI-in-workflow piece.
+- Gaps: The role asks for hands-on ABS technical depth (Microsoft 365 Copilot, agents, Power Platform) and application development or low-code experience, which your resume shows less of. It also centers on Customer Success services and telemetry-driven value cases, which are not in your background. The posting is onsite and the city is not specified, so confirm it is in the NYC metro.
+- Lead with: Lead with your two Dynamics 365 implementations and your Claude agent automation work, then frame your program delivery as the way you would turn ABS priorities into success services with clear measures.
 
 ## Run summary
 
-- Companies scanned: 244 of 732 (6 through feeds found by discovery)
-- Postings read: 71,970; title matches: 3,553; new since last run: 179; scored: 21
-- Claude usage: 135 Claude calls, 706,183 input tokens (424,440 from cache), 93,274 output tokens, 54 failed
-- Feeds that failed today: Accenture (HTTP 429), Adobe (HTTP 429), Agilent Technologies (HTTP 429), AT&T (HTTP 429), Bank of America (HTTP 429), Boeing (HTTP 429), Broadcom (HTTP 429), Cedar (HTTP 404), Cisco (HTTP 429), CoverMyMeds (HTTP 429), CrowdStrike (HTTP 429), Cursor (Anysphere) (HTTP 404), CVS Health (HTTP 429), Deloitte (HTTP 406), eBay (HTTP 429), Essex Property Trust (HTTP 429), Federal Reserve Bank of New York (HTTP 429), General Motors (HTTP 429), Hewlett Packard Enterprise (HTTP 429), HP Inc. (HTTP 429), Intel (HTTP 429), Mastercard (HTTP 429), Northrop Grumman (HTTP 429), Nvidia (HTTP 429), Palo Alto Networks (HTTP 429) and 13 more
-- Postings that couldn't be scored (retried tomorrow): 54
+- Companies scanned: 243 of 732 (6 through feeds found by discovery)
+- Postings read: 73,190; title matches: 3,640; new since last run: 182; scored: 11
+- Claude usage: 106 Claude calls, 556,869 input tokens (330,480 from cache), 73,832 output tokens, 45 failed
+- Feeds that failed today: Accenture (HTTP 429), Adobe (HTTP 429), Agilent Technologies (HTTP 429), AT&T (HTTP 429), Bank of America (HTTP 429), Boeing (HTTP 429), Broadcom (HTTP 429), Cedar (HTTP 404), Cisco (HTTP 429), CoverMyMeds (HTTP 429), CrowdStrike (HTTP 429), Cursor (Anysphere) (HTTP 404), CVS Health (HTTP 429), Deloitte (HTTP 406), eBay (HTTP 429), Essex Property Trust (HTTP 429), Federal Reserve Bank of New York (HTTP 429), General Motors (HTTP 429), Hewlett Packard Enterprise (HTTP 429), HP Inc. (HTTP 429), HSO (HTTP 404), Intel (HTTP 429), Mastercard (HTTP 429), Northrop Grumman (HTTP 429), Nvidia (HTTP 429) and 14 more
+- Postings that couldn't be scored (retried tomorrow): 45
 - Not scanned (no readable job feed yet): 450 companies — see the discovery report for the list
