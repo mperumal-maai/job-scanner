@@ -88,6 +88,17 @@
    "system": "",
    "url": ""
   },
+  "ASI": {
+   "checked": "2026-12-15",
+   "company": "ASI",
+   "confidence": "low",
+   "jobs": 8,
+   "method": "name guess",
+   "note": "Board name: ASI Hastings",
+   "source_url": "",
+   "system": "Greenhouse",
+   "url": "https://job-boards.greenhouse.io/asi"
+  },
   "ASML": {
    "checked": "2026-11-22",
    "company": "ASML",
@@ -109,6 +120,17 @@
    "source_url": "",
    "system": "",
    "url": ""
+  },
+  "Aaru": {
+   "checked": "2026-12-15",
+   "company": "Aaru",
+   "confidence": "low",
+   "jobs": 37,
+   "method": "name guess",
+   "note": "Board found by guessing its name; open it to confirm it's the right company",
+   "source_url": "",
+   "system": "Ashby",
+   "url": "https://jobs.ashbyhq.com/aaru"
   },
   "Abbott": {
    "checked": "2026-11-22",
@@ -154,6 +176,17 @@
    "system": "",
    "url": ""
   },
+  "Act": {
+   "checked": "2026-12-15",
+   "company": "Act",
+   "confidence": "",
+   "jobs": null,
+   "method": "",
+   "note": "No readable job feed found",
+   "source_url": "",
+   "system": "",
+   "url": ""
+  },
   "Adapt 365": {
    "checked": "2026-11-22",
    "company": "Adapt 365",
@@ -179,6 +212,17 @@
   "Advanced Data Systems": {
    "checked": "2026-11-22",
    "company": "Advanced Data Systems",
+   "confidence": "",
+   "jobs": null,
+   "method": "",
+   "note": "No readable job feed found",
+   "source_url": "",
+   "system": "",
+   "url": ""
+  },
+  "Aegis AI Security": {
+   "checked": "2026-12-15",
+   "company": "Aegis AI Security",
    "confidence": "",
    "jobs": null,
    "method": "",
@@ -407,6 +451,17 @@
    "system": "",
    "url": ""
   },
+  "Arca": {
+   "checked": "2026-12-15",
+   "company": "Arca",
+   "confidence": "low",
+   "jobs": 12,
+   "method": "name guess",
+   "note": "Board found by guessing its name; open it to confirm it's the right company",
+   "source_url": "",
+   "system": "Ashby",
+   "url": "https://jobs.ashbyhq.com/arca"
+  },
   "Arcadis": {
    "checked": "2026-11-22",
    "company": "Arcadis",
@@ -439,6 +494,17 @@
    "source_url": "",
    "system": "Greenhouse",
    "url": "https://job-boards.greenhouse.io/archer"
+  },
+  "Arena": {
+   "checked": "2026-12-15",
+   "company": "Arena",
+   "confidence": "low",
+   "jobs": 21,
+   "method": "name guess",
+   "note": "Board found by guessing its name; open it to confirm it's the right company",
+   "source_url": "",
+   "system": "Ashby",
+   "url": "https://jobs.ashbyhq.com/arena"
   },
   "Argano": {
    "checked": "2026-11-22",
@@ -869,6 +935,17 @@
    "system": "Greenhouse",
    "url": "https://job-boards.greenhouse.io/broadway"
   },
+  "Broccoli AI": {
+   "checked": "2026-12-15",
+   "company": "Broccoli AI",
+   "confidence": "",
+   "jobs": null,
+   "method": "",
+   "note": "No readable job feed found",
+   "source_url": "",
+   "system": "",
+   "url": ""
+  },
   "Brookfield": {
    "checked": "2026-11-22",
    "company": "Brookfield",
@@ -956,6 +1033,17 @@
    "source_url": "",
    "system": "",
    "url": ""
+  },
+  "CHAOS Industries": {
+   "checked": "2026-12-15",
+   "company": "CHAOS Industries",
+   "confidence": "high",
+   "jobs": 180,
+   "method": "name guess",
+   "note": "Board name: CHAOS Industries",
+   "source_url": "",
+   "system": "Greenhouse",
+   "url": "https://job-boards.greenhouse.io/chaosindustries"
   },
   "CIBC": {
    "checked": "2026-11-22",
@@ -1111,6 +1199,17 @@
    "system": "",
    "url": ""
   },
+  "Clark": {
+   "checked": "2026-12-15",
+   "company": "Clark",
+   "confidence": "low",
+   "jobs": 10,
+   "method": "name guess",
+   "note": "Board found by guessing its name; open it to confirm it's the right company",
+   "source_url": "",
+   "system": "Ashby",
+   "url": "https://jobs.ashbyhq.com/clark"
+  },
   "Clearwater Analytics": {
    "checked": "2026-11-22",
    "company": "Clearwater Analytics",
@@ -1209,6 +1308,17 @@
    "source_url": "",
    "system": "",
    "url": ""
+  },
+  "Conversion": {
+   "checked": "2026-12-15",
+   "company": "Conversion",
+   "confidence": "low",
+   "jobs": 13,
+   "method": "name guess",
+   "note": "Board found by guessing its name; open it to confirm it's the right company",
+   "source_url": "",
+   "system": "Ashby",
+   "url": "https://jobs.ashbyhq.com/conversion"
   },
   "Cooley LLP": {
    "checked": "2026-11-22",
@@ -1353,6 +1463,17 @@
    "system": "",
    "url": ""
   },
+  "Dominion Dynamics": {
+   "checked": "2026-12-15",
+   "company": "Dominion Dynamics",
+   "confidence": "",
+   "jobs": null,
+   "method": "",
+   "note": "No readable job feed found",
+   "source_url": "",
+   "system": "",
+   "url": ""
+  },
   "Dow Jones": {
    "checked": "2026-11-22",
    "company": "Dow Jones",
@@ -1473,6 +1594,28 @@
    "source_url": "",
    "system": "",
    "url": ""
+  },
+  "Encore AI": {
+   "checked": "2026-12-15",
+   "company": "Encore AI",
+   "confidence": "",
+   "jobs": null,
+   "method": "",
+   "note": "No readable job feed found",
+   "source_url": "",
+   "system": "",
+   "url": ""
+  },
+  "Endra": {
+   "checked": "2026-12-15",
+   "company": "Endra",
+   "confidence": "low",
+   "jobs": 20,
+   "method": "name guess",
+   "note": "Board found by guessing its name; open it to confirm it's the right company",
+   "source_url": "",
+   "system": "Ashby",
+   "url": "https://jobs.ashbyhq.com/endra"
   },
   "Equinox": {
    "checked": "2026-11-22",
@@ -1991,9 +2134,31 @@
    "system": "",
    "url": ""
   },
+  "Heaviside Industries": {
+   "checked": "2026-12-15",
+   "company": "Heaviside Industries",
+   "confidence": "",
+   "jobs": null,
+   "method": "",
+   "note": "No readable job feed found",
+   "source_url": "",
+   "system": "",
+   "url": ""
+  },
   "Henkel": {
    "checked": "2026-11-22",
    "company": "Henkel",
+   "confidence": "",
+   "jobs": null,
+   "method": "",
+   "note": "No readable job feed found",
+   "source_url": "",
+   "system": "",
+   "url": ""
+  },
+  "Hilbert": {
+   "checked": "2026-12-15",
+   "company": "Hilbert",
    "confidence": "",
    "jobs": null,
    "method": "",
@@ -2067,6 +2232,17 @@
    "source_url": "",
    "system": "",
    "url": ""
+  },
+  "Human Archive": {
+   "checked": "2026-12-15",
+   "company": "Human Archive",
+   "confidence": "low",
+   "jobs": 25,
+   "method": "name guess",
+   "note": "Board found by guessing its name; open it to confirm it's the right company",
+   "source_url": "",
+   "system": "Ashby",
+   "url": "https://jobs.ashbyhq.com/humanarchive"
   },
   "Human Made": {
    "checked": "2026-11-22",
@@ -2332,6 +2508,17 @@
    "system": "",
    "url": ""
   },
+  "Kita": {
+   "checked": "2026-12-15",
+   "company": "Kita",
+   "confidence": "",
+   "jobs": null,
+   "method": "",
+   "note": "No readable job feed found",
+   "source_url": "",
+   "system": "",
+   "url": ""
+  },
   "Knighthead Capital Management": {
    "checked": "2026-11-22",
    "company": "Knighthead Capital Management",
@@ -2342,6 +2529,17 @@
    "source_url": "",
    "system": "",
    "url": ""
+  },
+  "Korza": {
+   "checked": "2026-12-15",
+   "company": "Korza",
+   "confidence": "low",
+   "jobs": 4,
+   "method": "name guess",
+   "note": "Board found by guessing its name; open it to confirm it's the right company",
+   "source_url": "",
+   "system": "Ashby",
+   "url": "https://jobs.ashbyhq.com/korza"
   },
   "Kroger": {
    "checked": "2026-11-22",
@@ -2544,6 +2742,17 @@
   "Lozier": {
    "checked": "2026-11-22",
    "company": "Lozier",
+   "confidence": "",
+   "jobs": null,
+   "method": "",
+   "note": "No readable job feed found",
+   "source_url": "",
+   "system": "",
+   "url": ""
+  },
+  "M (Just tell M)": {
+   "checked": "2026-12-15",
+   "company": "M (Just tell M)",
    "confidence": "",
    "jobs": null,
    "method": "",
@@ -2937,6 +3146,17 @@
    "system": "",
    "url": ""
   },
+  "Neo": {
+   "checked": "2026-12-15",
+   "company": "Neo",
+   "confidence": "",
+   "jobs": null,
+   "method": "",
+   "note": "No readable job feed found",
+   "source_url": "",
+   "system": "",
+   "url": ""
+  },
   "Neuberger Berman": {
    "checked": "2026-11-22",
    "company": "Neuberger Berman",
@@ -3013,6 +3233,17 @@
    "source_url": "",
    "system": "",
    "url": ""
+  },
+  "Norm Law": {
+   "checked": "2026-12-15",
+   "company": "Norm Law",
+   "confidence": "low",
+   "jobs": 13,
+   "method": "name guess",
+   "note": "Board found by guessing its name; open it to confirm it's the right company",
+   "source_url": "",
+   "system": "Ashby",
+   "url": "https://jobs.ashbyhq.com/normlaw"
   },
   "Northwell Health": {
    "checked": "2026-11-22",
@@ -3145,6 +3376,17 @@
    "source_url": "",
    "system": "",
    "url": ""
+  },
+  "Orion Sleep": {
+   "checked": "2026-12-15",
+   "company": "Orion Sleep",
+   "confidence": "low",
+   "jobs": 7,
+   "method": "name guess",
+   "note": "Board found by guessing its name; open it to confirm it's the right company",
+   "source_url": "",
+   "system": "Ashby",
+   "url": "https://jobs.ashbyhq.com/orionsleep"
   },
   "PALNAR": {
    "checked": "2026-11-22",
@@ -3311,6 +3553,17 @@
    "system": "",
    "url": ""
   },
+  "PointOne": {
+   "checked": "2026-12-15",
+   "company": "PointOne",
+   "confidence": "low",
+   "jobs": 16,
+   "method": "name guess",
+   "note": "Board found by guessing its name; open it to confirm it's the right company",
+   "source_url": "",
+   "system": "Ashby",
+   "url": "https://jobs.ashbyhq.com/pointone"
+  },
   "Polygon Labs": {
    "checked": "2026-11-22",
    "company": "Polygon Labs",
@@ -3332,6 +3585,17 @@
    "source_url": "",
    "system": "",
    "url": ""
+  },
+  "Probook": {
+   "checked": "2026-12-15",
+   "company": "Probook",
+   "confidence": "low",
+   "jobs": 5,
+   "method": "name guess",
+   "note": "Board found by guessing its name; open it to confirm it's the right company",
+   "source_url": "",
+   "system": "Ashby",
+   "url": "https://jobs.ashbyhq.com/probook"
   },
   "Procter & Gamble": {
    "checked": "2026-11-22",
@@ -3376,6 +3640,17 @@
    "source_url": "",
    "system": "",
    "url": ""
+  },
+  "Prosper AI": {
+   "checked": "2026-12-15",
+   "company": "Prosper AI",
+   "confidence": "low",
+   "jobs": 17,
+   "method": "name guess",
+   "note": "Board found by guessing its name; open it to confirm it's the right company",
+   "source_url": "",
+   "system": "Ashby",
+   "url": "https://jobs.ashbyhq.com/prosper-ai"
   },
   "Protiviti": {
    "checked": "2026-11-22",
@@ -3608,6 +3883,17 @@
    "system": "",
    "url": ""
   },
+  "Runlayer": {
+   "checked": "2026-12-15",
+   "company": "Runlayer",
+   "confidence": "low",
+   "jobs": 21,
+   "method": "name guess",
+   "note": "Board found by guessing its name; open it to confirm it's the right company",
+   "source_url": "",
+   "system": "Ashby",
+   "url": "https://jobs.ashbyhq.com/runlayer"
+  },
   "S&P Global": {
    "checked": "2026-11-22",
    "company": "S&P Global",
@@ -3828,6 +4114,17 @@
    "system": "",
    "url": ""
   },
+  "Simile": {
+   "checked": "2026-12-15",
+   "company": "Simile",
+   "confidence": "low",
+   "jobs": 18,
+   "method": "name guess",
+   "note": "Board found by guessing its name; open it to confirm it's the right company",
+   "source_url": "",
+   "system": "Ashby",
+   "url": "https://jobs.ashbyhq.com/simile"
+  },
   "SiriusXM": {
    "checked": "2026-11-22",
    "company": "SiriusXM",
@@ -3919,6 +4216,17 @@
   "Sony": {
    "checked": "2026-11-22",
    "company": "Sony",
+   "confidence": "",
+   "jobs": null,
+   "method": "",
+   "note": "No readable job feed found",
+   "source_url": "",
+   "system": "",
+   "url": ""
+  },
+  "Spott": {
+   "checked": "2026-12-15",
+   "company": "Spott",
    "confidence": "",
    "jobs": null,
    "method": "",
@@ -4114,6 +4422,17 @@
    "system": "",
    "url": ""
   },
+  "TAR": {
+   "checked": "2026-12-15",
+   "company": "TAR",
+   "confidence": "low",
+   "jobs": 40,
+   "method": "name guess",
+   "note": "Board found by guessing its name; open it to confirm it's the right company",
+   "source_url": "",
+   "system": "Ashby",
+   "url": "https://jobs.ashbyhq.com/tar"
+  },
   "TD": {
    "checked": "2026-11-22",
    "company": "TD",
@@ -4169,6 +4488,17 @@
    "system": "",
    "url": ""
   },
+  "Taste Labs": {
+   "checked": "2026-12-15",
+   "company": "Taste Labs",
+   "confidence": "",
+   "jobs": null,
+   "method": "",
+   "note": "No readable job feed found",
+   "source_url": "",
+   "system": "",
+   "url": ""
+  },
   "Tata Consultancy Services": {
    "checked": "2026-11-22",
    "company": "Tata Consultancy Services",
@@ -4183,6 +4513,17 @@
   "Tawkify": {
    "checked": "2026-11-22",
    "company": "Tawkify",
+   "confidence": "",
+   "jobs": null,
+   "method": "",
+   "note": "No readable job feed found",
+   "source_url": "",
+   "system": "",
+   "url": ""
+  },
+  "Telepatia": {
+   "checked": "2026-12-15",
+   "company": "Telepatia",
    "confidence": "",
    "jobs": null,
    "method": "",
@@ -4212,6 +4553,17 @@
    "source_url": "",
    "system": "Ashby",
    "url": "https://jobs.ashbyhq.com/tenex"
+  },
+  "Tessera Labs": {
+   "checked": "2026-12-15",
+   "company": "Tessera Labs",
+   "confidence": "",
+   "jobs": null,
+   "method": "",
+   "note": "No readable job feed found",
+   "source_url": "",
+   "system": "",
+   "url": ""
   },
   "Textron Systems": {
    "checked": "2026-11-22",
@@ -4359,6 +4711,17 @@
   "Thomson Reuters": {
    "checked": "2026-11-22",
    "company": "Thomson Reuters",
+   "confidence": "",
+   "jobs": null,
+   "method": "",
+   "note": "No readable job feed found",
+   "source_url": "",
+   "system": "",
+   "url": ""
+  },
+  "Throxy": {
+   "checked": "2026-12-15",
+   "company": "Throxy",
    "confidence": "",
    "jobs": null,
    "method": "",
