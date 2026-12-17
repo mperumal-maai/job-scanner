@@ -1,32 +1,56 @@
-# Job scan 2026-12-16: 1 strong, 2 good
+# Job scan 2026-12-17: 1 strong, 6 good
 
 ## Strong matches (8+)
 
-### [Program & Project Management [Multiple Positions Available]](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210810365) — JPMorgan Chase
-**Fit 8/10** · Brooklyn, NY, United States · Unknown · $173,900–$195,000
-- Why: Your Claude-based finance automation, AI opportunity identification, and governance work at Squarespace and GroupM map closely to this role's core duties of scoping AI automation, building business cases, and driving program delivery. Your SOX, GAAP and D365 F&O consolidation experience also supports the financial-services angle.
-- Gaps: The posting centers on Securities Services and capital markets operations, which you haven't worked in directly. The base salary range starts at $173,900, below your $180,000 floor, so check whether there is room to negotiate.
-- Lead with: Lead with your Finance AI portfolio at Squarespace, including the Claude agents that cut month-end work from 16 hours to 20 minutes, and frame your SOX and GAAP controls experience as the bridge to securities operations.
+### [Cloud Consulting Senior Delivery Lead](https://careers.oracle.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/353917) — Oracle
+**Fit 8/10** · United States · Unknown · $163,000–$355,400
+- Why: This is a senior delivery role running cloud ERP implementations with client executive sponsorship and P&L accountability, which matches your $50M Dynamics 365 implementation, your NetSuite and Workday work, and your executive governance experience.
+- Gaps: The posting centers on Oracle cloud applications and consulting-firm margin management, and your resume doesn't show Oracle Fusion or ERP Cloud experience or direct responsibility for consulting project margin. Expect questions on quality assurance processes and account expansion.
+- Lead with: Lead with the Dynamics 365 implementation (45-person team, 900,000 account migration, UAT and go-live) and the NetSuite and Vertex finance transformations, framing each around client outcomes, budget control and executive stakeholder management.
 
 ## Good matches (6–7)
 
-### [Platform Implementation Specialist- Vice President](https://job-boards.greenhouse.io/icapitalnetwork/jobs/8974895002) — iCapital
-**Fit 6/10** · New York, New York, United States · Hybrid · $155,000–$185,000
-- Why: Your end-to-end implementation leadership, including the $50M Dynamics 365 rollout, ERP integration work across 13 legal entities, and cross-functional program governance, maps well to this role's integration and project-management core. Your finance-systems background also gives you credible stakeholder context for client-facing platform work.
-- Gaps: The posting asks for 10+ years in wealth management, alternative investments, or private banking, and you have none of that; your experience is in utilities, consumer billing, and corporate finance. The base range ($155K–$185K) also sits partly below your $180K floor, and the in-office Monday–Thursday schedule is a fully hybrid arrangement you would need to accept.
-- Lead with: Lead with your record of leading complex platform integrations and data migrations to go-live, plus your work managing vendors and executives across finance systems, and address the wealth-management gap by framing your finance and billing-system experience as transferable to client onboarding.
+### [Lead Technical Program Manager](https://careers.docusign.com/careers-home/jobs/34654) — DocuSign
+**Fit 7/10** · United States · Remote · $164,700–$266,000
+- Why: Your program management across cross-functional workstreams, dependency and risk tracking, and leadership reporting maps directly onto this role. Your recent work building AI automation for business processes, plus Jira, Confluence and Smartsheet experience, also matches the support-automation and program-dashboard duties.
+- Gaps: The posting is focused on customer support and digital experience in a SaaS company, and you have no direct support-operations or ServiceNow PPM background. It also asks for 12+ years of TPM experience, which you exceed overall but not all in technical program roles.
+- Lead with: Lead with your AI-enabled automation and dashboard work that cut manual effort and improved visibility, then connect your cross-functional delivery and influence-without-authority experience to support operations and self-service goals.
 
-### [Vice President, Lounge Program Management](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210817020) — JPMorgan Chase
-**Fit 6/10** · New York, NY, United States · Unknown · Pay not listed
-- Why: Your record of running multi-vendor, multi-team programs with executive reporting, governance, and milestone control, including the $50M D365 rollout and the 10-vendor integration program, maps well to the core of this role. Your direct people leadership also fits.
-- Gaps: The posting centers on airport lounges, hospitality, and construction or design of physical locations, and you have none of that experience. You also have no airline partnership background and no MBA, which the posting prefers.
-- Lead with: Lead with your record of governing complex multi-stakeholder programs with external partners, from milestone and risk control through executive reporting, and frame it as transferable to running a partner-facing program for a card business.
+### [Program Manager, Operations (Human Data Operations)](https://explore.jobs.netflix.net/careers/job/790319608444) — Netflix
+**Fit 7/10** · Remote, United States · Remote · $340,000–$500,000
+- Why: Your background in owning budgets, vendor delivery, and AI-driven operations maps well to this role's vendor portfolio, spend forecasting, and cross-team operating model. Your Claude-based automation and AI adoption work also lines up with the GenAI and ML workflow context.
+- Gaps: The posting asks for direct experience with data labeling, annotation, or human evaluation vendors and rater operations, which your background doesn't show. Procurement and legal intake (SOWs, POs, security reviews) appears in your SOW and RFP authoring, but not as a dedicated owned function.
+- Lead with: Lead with your vendor and budget ownership (Water Board and GroupM) plus your Claude-based automation at Squarespace, and frame yourself as the operator who builds the forecasting, intake, and reporting system for a new function.
+
+### [Lead Technical Program Manager](https://careers.docusign.com/careers-home/jobs/34653) — DocuSign
+**Fit 7/10** · United States · Remote · $164,700–$266,000
+- Why: Your program management across cross-functional workstreams, dependency and risk tracking, and leadership reporting maps directly onto this role. Your recent work building AI automation for business processes, plus Jira, Confluence and Smartsheet experience, also matches the support-automation and program-dashboard duties.
+- Gaps: The posting is focused on customer support and digital experience in a SaaS company, and you have no direct support-operations or ServiceNow PPM background. It also asks for 12+ years of TPM experience, which you exceed overall but not all in technical program roles.
+- Lead with: Lead with your AI-enabled automation and dashboard work that cut manual effort and improved visibility, then connect your cross-functional delivery and influence-without-authority experience to support operations and self-service goals.
+
+### [Principal Technical Program Manager](https://careers.oracle.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/353853) — Oracle
+**Fit 6/10** · United States · Unknown · $89,000–$209,500
+- Why: Your background in running cross-organization programs, managing vendors, and briefing executives on risk and decisions lines up with this Principal TPM role. Your ERP and release-management work also covers the process-improvement and reporting automation the posting asks for.
+- Gaps: The posting centers on engineering-product delivery, security escalations, export and accessibility compliance, and SLA ownership for Oracle products, not finance-system implementation. It also expects deep technical domain expertise in a fundamental engineering area, which your resume doesn't show.
+- Lead with: Lead with your cross-functional program leadership, your automation of reporting and release workflows, and your executive communication on risk, and frame your Dynamics and NetSuite work as large-scale enterprise technical delivery.
+
+### [Principal Technical Program Manager](https://careers.oracle.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/353686) — Oracle
+**Fit 6/10** · United States · Unknown · $89,000–$209,500
+- Why: Your background in running cross-organization programs, managing vendors, and briefing executives on risk and decisions lines up with this Principal TPM role. Your ERP and release-management work also covers the process-improvement and reporting automation the posting asks for.
+- Gaps: The posting centers on engineering-product delivery, security escalations, export and accessibility compliance, and SLA ownership for Oracle products, not finance-system implementation. It also expects deep technical domain expertise in a fundamental engineering area, which your resume doesn't show.
+- Lead with: Lead with your cross-functional program leadership, your automation of reporting and release workflows, and your executive communication on risk, and frame your Dynamics and NetSuite work as large-scale enterprise technical delivery.
+
+### [Principal Technical Program Manager](https://careers.oracle.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/354149) — Oracle
+**Fit 6/10** · United States · Unknown · $89,000–$209,500
+- Why: Your background in running cross-organization programs, managing vendors, and briefing executives on risk and decisions lines up with this Principal TPM role. Your ERP and release-management work also covers the process-improvement and reporting automation the posting asks for.
+- Gaps: The posting centers on engineering-product delivery, security escalations, export and accessibility compliance, and SLA ownership for Oracle products, not finance-system implementation. It also expects deep technical domain expertise in a fundamental engineering area, which your resume doesn't show.
+- Lead with: Lead with your cross-functional program leadership, your automation of reporting and release workflows, and your executive communication on risk, and frame your Dynamics and NetSuite work as large-scale enterprise technical delivery.
 
 ## Run summary
 
-- Companies scanned: 313 of 837 (7 through feeds found by discovery)
-- Postings read: 75,616; title matches: 3,711; new since last run: 176; scored: 12
-- Claude usage: 112 Claude calls, 625,500 input tokens (385,344 from cache), 77,544 output tokens, 48 failed
-- Feeds that failed today: Accenture (HTTP 429), Agilent Technologies (HTTP 429), AT&T (HTTP 429), Bank of America (HTTP 429), Boeing (HTTP 429), Broadcom (HTTP 429), Cedar (HTTP 404), Cisco (HTTP 429), CoverMyMeds (HTTP 429), CrowdStrike (HTTP 429), Cursor (Anysphere) (HTTP 404), CVS Health (HTTP 429), Deloitte (HTTP 406), eBay (HTTP 429), Essex Property Trust (HTTP 429), Federal Reserve Bank of New York (HTTP 429), General Motors (HTTP 429), Hewlett Packard Enterprise (HTTP 429), HP Inc. (HTTP 429), HSO (HTTP 404), Intel (HTTP 429), Mastercard (HTTP 429), Northrop Grumman (HTTP 429), Nvidia (HTTP 429), Palo Alto Networks (HTTP 429) and 13 more
-- Postings that couldn't be scored (retried tomorrow): 48
-- Not scanned (no readable job feed yet): 486 companies — see the discovery report for the list
+- Companies scanned: 311 of 872 (7 through feeds found by discovery)
+- Postings read: 69,905; title matches: 3,540; new since last run: 163; scored: 10
+- Claude usage: 123 Claude calls, 690,416 input tokens (424,592 from cache), 85,306 output tokens, 55 failed
+- Feeds that failed today: Accenture (HTTP 429), Adobe (HTTP 429), Agilent Technologies (HTTP 429), AT&T (HTTP 429), Bank of America (HTTP 429), Boeing (HTTP 429), Broadcom (HTTP 429), Cedar (HTTP 404), Cisco (HTTP 429), CoverMyMeds (HTTP 429), CrowdStrike (HTTP 429), Cursor (Anysphere) (HTTP 404), CVS Health (HTTP 429), Deloitte (HTTP 406), eBay (HTTP 429), Essex Property Trust (HTTP 429), Federal Reserve Bank of New York (HTTP 429), General Motors (HTTP 429), Hewlett Packard Enterprise (HTTP 429), HP Inc. (HTTP 429), HSO (HTTP 404), Intel (HTTP 429), JPMorgan Chase (JSONDecodeError), Mastercard (HTTP 429), Northrop Grumman (HTTP 429) and 15 more
+- Postings that couldn't be scored (retried tomorrow): 55
+- Not scanned (no readable job feed yet): 521 companies — see the discovery report for the list
