@@ -1,55 +1,53 @@
-# Job scan 2026-12-18: 0 strong, 7 good
+# Job scan 2026-12-18: 1 strong, 4 good
+
+## Strong matches (8+)
+
+### [Technical Program Manager, Business Systems](https://boards.greenhouse.io/figma/jobs/6298084004?gh_jid=6298084004) — Figma
+**Fit 8/10** · San Francisco, CA • New York, NY • United States · Remote · $140,000–$296,000
+- Why: You have the core of this role: leading cross-functional finance and business-system programs, NetSuite work, billing and revenue coordination across about 40 initiatives, and AI automation of finance processes with Claude agents. Your Workday and Dynamics 365 delivery also map to the business-systems scope.
+- Gaps: The posting asks for cloud/SaaS program experience, and your background is mostly finance systems and a government utility. Salesforce isn't on your resume, and the posted base range starts at $140,000, below your $180,000 floor. Figma also requires in-person onboarding if hired.
+- Lead with: Lead with your NetSuite and revenue-system programs and the AI automation that cut month-end work from 16 hours to 20 minutes, then connect them to QTC and business-systems scaling at a SaaS company. Address the SaaS gap directly and confirm the base-salary range before you invest in the process.
 
 ## Good matches (6–7)
 
-### [Technical Program Manager](https://jobs.ashbyhq.com/fieldguide/a822dace-145d-4af6-906f-1a338cbaf3fa) — Fieldguide
-**Fit 7/10** · San Francisco, CA or Remote (USA) · Remote · $190,000–$250,000
-- Why: You bring the core of this role: multi-year program delivery for a bespoke client, release and change governance with UAT and sign-offs, and a commitments ledger with executive stakeholders. Your Claude agent work and AI automation of finance operations also map closely to a company building agents for audit and advisory teams.
-- Gaps: The role is a SaaS product operation for one large client, so you'll need to show you can run a live multi-tenant release pipeline with feature flags and environment parity, plus incident remediation tracking. The description also asks for working knowledge of LLM architectures, agent models and evaluation benchmarks, which goes beyond your applied automation work. Your background is mostly enterprise ERP and internal IT, not a software startup.
-- Lead with: Lead with the $50M Dynamics 365 implementation and your Claude-agent automation at Squarespace, framing them as client-facing program ownership of a live system that ships on schedule. Then speak directly to your release governance, UAT leadership and how you kept a client informed before problems surfaced.
+### [Technical Program Manager II, Core Tech Google Finance](https://www.google.com/about/careers/applications/jobs/results/111304645808136902-technical-program-manager-ii-core-tech-google-finance) — Google (Alphabet)
+**Fit 6/10** · San Jose, CA, USA; New York, NY, USA · Unknown · $138,000–$197,000
+- Why: Your ERP and finance-systems background, including NetSuite and Vertex work, $350K integration savings at GroupM, and cross-functional program governance with Finance and Internal Audit, maps well to a Google Finance TPM role that ties technical roadmaps to financial strategy.
+- Gaps: The role centers on cloud infrastructure economics, capacity planning, hybrid cloud, and network enterprise programs, which are outside your business-application work. The posted pay band ($138K–$197K) also sits mostly below your $180K minimum, and the workplace type isn't listed.
+- Lead with: Lead with your finance-systems program delivery and cost-savings record, such as the $350K integration consolidation and the $50M Dynamics 365 implementation, and frame your AI-driven finance automation as a fit for AI training data cost and governance work.
 
-### [Senior Technical Program Manager, Flow](https://www.google.com/about/careers/applications/jobs/results/123022575017042630-senior-technical-program-manager-flow) — Google (Alphabet)
-**Fit 7/10** · Mountain View, CA, USA; New York, NY, USA · Unknown · $192,000–$278,000
-- Why: You have the core of this role: AI program ownership, release and UAT management, and executive governance of AI launches, including Azure DevOps release management and AI pilots moved to production. Your work on AI adoption and human-in-the-loop oversight also maps well to the launch-governance piece.
-- Gaps: The role centers on consumer web and mobile app launches, and the posting requires mobile or web application development experience and shipping consumer products. Your background is enterprise ERP, billing and finance systems, so you would need to show consumer-app or Flutter/mobile release experience. The minimum of 8 years of program management is likely met, but the posting lists it as a requirement.
-- Lead with: Lead with your AI release and quality work: the monthly releases with testers, the 90% defect reduction through automated testing, and the Claude-based workflows you shipped to production with human approval. Frame your enterprise launch governance (SOX, privacy and controls review) as a fit for the Privacy, Legal and Trust & Safety gatekeeper work.
+### [Applied AI Delivery Lead (Spanish-Speaking) - NYC](https://jobs.ashbyhq.com/openai/7e83adcc-3816-4ba2-8a9a-80f954b408c1) — OpenAI
+**Fit 6/10** · New York City · Hybrid · $234,000–$335,000
+- Why: Your experience running AI deployments end to end, including a $50M Dynamics 365 implementation, NetSuite and Workday rollouts, and Claude-based automation with measurable results, closely matches the delivery-from-planning-to-adoption work this role centers on.
+- Gaps: The posting requires fluency in spoken Spanish, which your resume does not mention, and it is a hard requirement. The role is also external and customer-facing, while your background is mostly internal enterprise delivery.
+- Lead with: Lead with your record of taking AI and ERP deployments from scoping to adoption with measurable outcomes, and address Spanish fluency directly at the start if you have it; if you don't, be upfront about it rather than leaving it for the screen.
 
-### [Program Manager, Security GRC](https://job-boards.greenhouse.io/anthropic/jobs/5513317008) — Anthropic
-**Fit 7/10** · San Francisco, CA | New York City, NY · Hybrid · $255,000–$270,000
-- Why: You have strong overlap in running cross-functional programs with executive reporting, building Claude-based workflow automation (including dashboards and approval-gated processes), and improving data quality, all of which this role asks for. Your SOX, GAAP and internal-controls work from GroupM and your Internal Audit collaboration are also relevant to a compliance operations function.
-- Gaps: The posting centers on security GRC, and your direct experience is in finance systems rather than security, SOC 2 or ISO 27001 programs. You may also need to show experience setting up a PMO or operating model from scratch, which the preferred qualifications list.
-- Lead with: Lead with how you used Claude to automate month-end and reporting workflows while keeping human approval, then tie your SOX and internal-audit work to running the operating rhythm behind a compliance program.
+### [Applied AI Delivery Lead (Spanish-Speaking) - US Remote](https://jobs.ashbyhq.com/openai/47664555-5e33-4232-803d-db45dc10e7d1) — OpenAI
+**Fit 6/10** · US - Remote · Remote · $234,000–$335,000
+- Why: Your record of leading a $50M Dynamics 365 rollout, running AI deployments from scoping through adoption, and coordinating vendors and executives maps closely to this customer-facing delivery role. Your Claude agent work and AI governance experience also cover the AI-deployment side.
+- Gaps: The posting makes fluency in spoken Spanish a hard requirement, and your resume doesn't mention it. The role also asks for direct ownership of AI-lab customer deployments, which is a different setting from enterprise ERP delivery.
+- Lead with: Lead with your record of taking AI automation and ERP deployments from planning to adoption, with measurable outcomes like the 16-hours-to-20-minutes month-end reduction. Address Spanish directly: state your actual proficiency if you have it, and if you don't, don't apply without confirming it.
 
-### [Senior Technical Program Manager II, Foundational Enterprise Architecture Capabilities](https://www.google.com/about/careers/applications/jobs/results/117332958825587398-senior-technical-program-manager-ii-foundational-enterprise-architecture-capabilities) — Google (Alphabet)
-**Fit 6/10** · Austin, TX, USA; New York, NY, USA; San Jose, CA, USA · Hybrid · $240,000–$333,000
-- Why: Your ERP consolidation work at GroupM, where you cut redundant integrations to save $350K a year across 13 legal entities, and your enterprise program leadership map well to rationalizing a corporate software landscape. Your AI automation and Dynamics 365 delivery experience also add credibility for a corporate IT role.
-- Gaps: The posting asks for 8 years leading architecture initiatives and for hands-on experience building an Enterprise Architecture repository such as LeanIX. Your resume shows no EA repository, architecture board or EA toolkit work, so you would need to show that the portfolio and integration work is equivalent.
-- Lead with: Lead with the GroupM integration consolidation and application-rationalization results, then connect them to building a unified architecture baseline and governing standards across pillars.
+### [Staff Technical Program Manager, IT Audit & Governance](https://www.mongodb.com/careers/job/?gh_jid=8346181) — MongoDB
+**Fit 6/10** · Atlanta; Austin; Chicago; Dallas; Denver; Miami; New York City; Philadelphia · Unknown · $182,000–$317,800
+- Why: Your ERP and finance-system delivery (Dynamics 365, NetSuite, Vertex), SOX and GAAP exposure from your GroupM integration work, and your history of coordinating Finance and IT stakeholders map well to this program role.
+- Gaps: The posting centers on hands-on SOX 404 ITGC and ITAC ownership in a public company, plus 8-12+ years in IT audit or IT GRC. Your SOX work has been as a program lead rather than the control owner, and you don't list CISA, CISSP, CIA, or CPA.
+- Lead with: Lead with your Dynamics 365 and NetSuite implementations and your SOX-aware integration and reporting work at GroupM, and frame yourself as the program owner who can turn ERP controls into on-time, evidenced IT governance.
 
-### [AI Technical Program Manager – Remote](https://careers.cognizant.com/us-en/jobs/00071630323/ai-technical-program-manager-remote/) — Cognizant
-**Fit 6/10** · Dallas, Texas, United States · Remote · $140,000–$155,000
-- Why: You've run AI and automation programs with phase-gated delivery, governance, RAID logs and QA/UAT oversight, including Claude-based agents and a $50M Dynamics 365 implementation. That matches most of this role's core responsibilities.
-- Gaps: The posting asks for fixed-fee commercial experience, healthcare or other regulated-domain work, and leading a majority-offshore team, none of which your resume shows directly. The $140K–$155K salary also falls below your $180K minimum.
-- Lead with: Lead with your AI program ownership from discovery through production, the phase-gate acceptance and governance you ran, and the QA/UAT and cutover-with-legacy-retirement work. Address the fixed-fee and offshore angles explicitly, and check the compensation before investing time.
-- Note: Pay tops out at $155,000, below your $180,000 floor
+## Near misses (good fit, but one of your rules ruled them out)
 
-### [Lead Program Manager](https://careers.oracle.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/349541) — Oracle
-**Fit 6/10** · United States · Unknown · $102,300–$209,500
-- Why: Your record of running executive programs, a $50M Dynamics 365 rollout, and cross-functional governance matches this role's program management and operating-rhythm work. The posting is generic internal operations rather than systems or finance delivery, so the overlap is in method more than domain.
-- Gaps: The posting is broad executive-office and org-design work, with little mention of ERP, finance systems, or AI. Its workplace type and travel expectations aren't stated, so you'd need to confirm those before applying.
-- Lead with: Lead with your record of running executive-sponsored programs end to end (the $50M D365 implementation and the 13-entity integration consolidation with $350K in savings) and present yourself as the person who can set up the operating rhythm and governance for senior leadership.
-
-### [Principal Technical Program Manager](https://careers.oracle.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/354615) — Oracle
-**Fit 6/10** · United States · Unknown · $89,000–$209,500
-- Why: Your background in running cross-organization programs, managing vendors, and briefing executives on risk and decisions lines up with this Principal TPM role. Your ERP and release-management work also covers the process-improvement and reporting automation the posting asks for.
-- Gaps: The posting centers on engineering-product delivery, security escalations, export and accessibility compliance, and SLA ownership for Oracle products, not finance-system implementation. It also expects deep technical domain expertise in a fundamental engineering area, which your resume doesn't show.
-- Lead with: Lead with your cross-functional program leadership, your automation of reporting and release workflows, and your executive communication on risk, and frame your Dynamics and NetSuite work as large-scale enterprise technical delivery.
+### [Technical Program Manager (L6) - AI & GenAI Platform](https://explore.jobs.netflix.net/careers/job/790318596466) — Netflix
+**Fit 6/10** · Remote, United States · Onsite · $420,000–$630,000
+- Skipped because: Fully onsite (you asked for hybrid NYC or remote US)
+- Why: Your AI automation work with Claude agents, enterprise AI governance, and multi-team program leadership at Squarespace and GroupM maps to the GenAI and agentic-workflow side of this TPM role. Your executive stakeholder management and vendor coordination also fit the job's emphasis on influencing leaders.
+- Gaps: The role asks for 10+ years leading org-scale infrastructure or distributed-systems programs, plus hands-on understanding of model serving, inference and data-layer architecture. Your background is mainly ERP, finance systems and billing, so expect to address that gap directly.
+- Lead with: Lead with the agentic AI programs you have delivered end to end, such as governed Claude agents with human approval and the org-wide AI adoption roadmap, and frame them as platform-scale program leadership for agent workflows.
 
 ## Run summary
 
-- Companies scanned: 307 of 897 (7 through feeds found by discovery)
-- Postings read: 66,107; title matches: 3,436; new since last run: 148; scored: 12
-- Claude usage: 130 Claude calls, 723,970 input tokens (449,568 from cache), 90,708 output tokens, 56 failed
-- Feeds that failed today: Accenture (HTTP 429), Adobe (HTTP 429), Agilent Technologies (HTTP 429), AMD (timed out), AT&T (HTTP 429), Bank of America (HTTP 429), Boeing (HTTP 429), Broadcom (HTTP 429), Cedar (HTTP 404), Cisco (HTTP 429), Costco (timed out), CoverMyMeds (HTTP 429), CrowdStrike (HTTP 429), Cursor (Anysphere) (HTTP 404), CVS Health (HTTP 429), Deloitte (HTTP 406), DocuSign (timed out), eBay (HTTP 429), Essex Property Trust (HTTP 429), Federal Reserve Bank of New York (HTTP 429), General Motors (HTTP 429), Hewlett Packard Enterprise (HTTP 429), HP Inc. (HTTP 429), HSO (HTTP 404), Intel (HTTP 429) and 19 more
-- Postings that couldn't be scored (retried tomorrow): 56
-- Not scanned (no readable job feed yet): 546 companies — see the discovery report for the list
+- Companies scanned: 320 of 927 (18 through feeds found by discovery)
+- Postings read: 67,344; title matches: 3,466; new since last run: 132; scored: 23
+- Claude usage: 129 Claude calls, 718,151 input tokens (446,000 from cache), 88,672 output tokens, 51 failed
+- Feeds that failed today: Accenture (HTTP 429), Adobe (HTTP 429), Agilent Technologies (HTTP 429), AMD (timed out), Bank of America (HTTP 429), Boeing (HTTP 429), Broadcom (HTTP 429), Cedar (HTTP 404), Cisco (HTTP 429), Costco (timed out), CoverMyMeds (HTTP 429), CrowdStrike (HTTP 429), Cursor (Anysphere) (HTTP 404), CVS Health (HTTP 429), Deloitte (HTTP 406), DocuSign (timed out), eBay (HTTP 429), Essex Property Trust (HTTP 429), Federal Reserve Bank of New York (HTTP 429), General Motors (HTTP 429), Hewlett Packard Enterprise (HTTP 429), HP Inc. (HTTP 429), HSO (HTTP 404), Intel (HTTP 429), JPMorgan Chase (JSONDecodeError) and 17 more
+- Postings that couldn't be scored (retried tomorrow): 51
+- Not scanned (no readable job feed yet): 565 companies — see the discovery report for the list
