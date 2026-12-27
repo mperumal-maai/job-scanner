@@ -13,7 +13,6 @@ Legion Technologies,https://job-boards.greenhouse.io/legion,Greenhouse,high,Boar
 Major League Baseball,https://job-boards.greenhouse.io/majorleaguebaseball,Greenhouse,high,Board name: Major League Baseball
 Metropolis,https://job-boards.greenhouse.io/metropolis,Greenhouse,high,Board name: Metropolis
 Motive,https://job-boards.greenhouse.io/motive,Greenhouse,high,Board name: Motive
-Profound,https://job-boards.greenhouse.io/profound,Greenhouse,high,Board name: ProFound
 Revolution Medicines,https://job-boards.greenhouse.io/revolutionmedicines,Greenhouse,high,Board name: Revolution Medicines
 Safe Superintelligence,https://jobs.ashbyhq.com/ssi,Ashby,high,
 Twin Health,https://job-boards.greenhouse.io/twinhealth,Greenhouse,high,Board name: Twin Health
@@ -31,6 +30,7 @@ Arena,https://jobs.ashbyhq.com/arena,Ashby,low,Board found by guessing its name;
 ASI,https://job-boards.greenhouse.io/asi,Greenhouse,low,Board name: ASI Hastings
 Assort Health,https://jobs.ashbyhq.com/assorthealth,Ashby,low,Board found by guessing its name; open it to confirm it's the right company
 Avoca,https://jobs.ashbyhq.com/avoca,Ashby,low,Board found by guessing its name; open it to confirm it's the right company
+Base Power,https://jobs.ashbyhq.com/base-power,Ashby,low,Board found by guessing its name; open it to confirm it's the right company
 Basis,https://jobs.lever.co/basis,Lever,low,Board found by guessing its name; open it to confirm it's the right company
 Blee,https://jobs.ashbyhq.com/blee,Ashby,low,Board found by guessing its name; open it to confirm it's the right company
 Blossom Health,https://jobs.ashbyhq.com/blossom-health,Ashby,low,Board found by guessing its name; open it to confirm it's the right company
@@ -45,12 +45,15 @@ Concourse,https://jobs.ashbyhq.com/concourse,Ashby,low,Board found by guessing i
 Conduct,https://jobs.ashbyhq.com/conduct,Ashby,low,Board found by guessing its name; open it to confirm it's the right company
 Conversion,https://jobs.ashbyhq.com/conversion,Ashby,low,Board found by guessing its name; open it to confirm it's the right company
 CoStar Group,https://job-boards.greenhouse.io/costar,Greenhouse,low,Board name: Co–Star
+Curri,https://jobs.ashbyhq.com/curri,Ashby,low,Board found by guessing its name; open it to confirm it's the right company
 Daydream,https://jobs.ashbyhq.com/daydream,Ashby,low,Board found by guessing its name; open it to confirm it's the right company
 Didero,https://jobs.ashbyhq.com/didero,Ashby,low,Board found by guessing its name; open it to confirm it's the right company
 Docplanner,https://jobs.ashbyhq.com/docplanner,Ashby,low,Board found by guessing its name; open it to confirm it's the right company
 Edra,https://jobs.ashbyhq.com/edra,Ashby,low,Board found by guessing its name; open it to confirm it's the right company
+Ello,https://jobs.ashbyhq.com/ello,Ashby,low,Board found by guessing its name; open it to confirm it's the right company
 Endra,https://jobs.ashbyhq.com/endra,Ashby,low,Board found by guessing its name; open it to confirm it's the right company
 Evvy,https://jobs.ashbyhq.com/evvy,Ashby,low,Board found by guessing its name; open it to confirm it's the right company
+Exa,https://jobs.ashbyhq.com/exa,Ashby,low,Board found by guessing its name; open it to confirm it's the right company
 Flagler Health,https://jobs.ashbyhq.com/flaglerhealth,Ashby,low,Board found by guessing its name; open it to confirm it's the right company
 Fluidstack,https://jobs.ashbyhq.com/fluidstack,Ashby,low,Board found by guessing its name; open it to confirm it's the right company
 Forus,https://jobs.ashbyhq.com/forus,Ashby,low,Board found by guessing its name; open it to confirm it's the right company
@@ -69,6 +72,7 @@ LeanTaaS,https://jobs.lever.co/leantaas,Lever,low,Board found by guessing its na
 Lio,https://jobs.ashbyhq.com/lio,Ashby,low,Board found by guessing its name; open it to confirm it's the right company
 Lyra Health,https://jobs.lever.co/lyrahealth,Lever,low,Board found by guessing its name; open it to confirm it's the right company
 Magentic,https://jobs.ashbyhq.com/magentic,Ashby,low,Board found by guessing its name; open it to confirm it's the right company
+Mainspring Energy,https://jobs.lever.co/mainspringenergy,Lever,low,Board found by guessing its name; open it to confirm it's the right company
 Mem0,https://jobs.ashbyhq.com/mem0,Ashby,low,Board found by guessing its name; open it to confirm it's the right company
 Mirendil,https://jobs.ashbyhq.com/mirendil,Ashby,low,Board found by guessing its name; open it to confirm it's the right company
 Mosaic,https://jobs.ashbyhq.com/mosaic,Ashby,low,Board found by guessing its name; open it to confirm it's the right company
@@ -84,6 +88,7 @@ Plot,https://jobs.ashbyhq.com/plot,Ashby,low,Board found by guessing its name; o
 Podium Automation,https://jobs.ashbyhq.com/podium-automation,Ashby,low,Board found by guessing its name; open it to confirm it's the right company
 PointOne,https://jobs.ashbyhq.com/pointone,Ashby,low,Board found by guessing its name; open it to confirm it's the right company
 Probook,https://jobs.ashbyhq.com/probook,Ashby,low,Board found by guessing its name; open it to confirm it's the right company
+Profound,https://jobs.ashbyhq.com/profound,Ashby,low,Board found by guessing its name; open it to confirm it's the right company
 Prosper AI,https://jobs.ashbyhq.com/prosper-ai,Ashby,low,Board found by guessing its name; open it to confirm it's the right company
 Rain,https://jobs.ashbyhq.com/rain,Ashby,low,Board found by guessing its name; open it to confirm it's the right company
 Relativity,https://job-boards.greenhouse.io/relativity,Greenhouse,low,Board name: Relativity Space
@@ -100,8 +105,8 @@ Tenex,https://jobs.ashbyhq.com/tenex,Ashby,low,Board found by guessing its name;
 Trajectory,https://jobs.ashbyhq.com/trajectory,Ashby,low,Board found by guessing its name; open it to confirm it's the right company
 Traversal,https://jobs.ashbyhq.com/traversal,Ashby,low,Board found by guessing its name; open it to confirm it's the right company
 Verse Medical,https://jobs.ashbyhq.com/versemedical,Ashby,low,Board found by guessing its name; open it to confirm it's the right company
+Vetcove,https://jobs.ashbyhq.com/vetcove,Ashby,low,Board found by guessing its name; open it to confirm it's the right company
 voize,https://jobs.ashbyhq.com/voize,Ashby,low,Board found by guessing its name; open it to confirm it's the right company
 Volta,https://jobs.ashbyhq.com/volta,Ashby,low,Board found by guessing its name; open it to confirm it's the right company
 Zip Co,https://jobs.ashbyhq.com/zip,Ashby,low,Board found by guessing its name; open it to confirm it's the right company
 Delta Air Lines,,Avature,,"Uses Avature, which the scanner can't read yet"
-Schneider Electric,,iCIMS,,"Uses iCIMS, which the scanner can't read yet"
